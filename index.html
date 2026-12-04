@@ -3607,7 +3607,19 @@ function saveAutoRestartConfig() {
         
         listDiv.innerHTML += createItem(wifiIcon, 'Tên WiFi (SSID)', info.ssid || 'N/A');
         listDiv.innerHTML += createItem(ipIcon, 'Địa chỉ IP', info.ip || 'N/A');
-        listDiv.innerHTML += createItem(rtcIcon, 'Module RTC', info.rtc ? 'Đã kết nối' : 'Không tìm thấy', info.rtc ? 'description connected' : 'description disconnected');
+        let rtcStatusText = 'Không tìm thấy';
+        let rtcStatusClass = 'description disconnected';
+        if (info.rtc) {
+            const tempStr = (info.rtc_temp && info.rtc_temp !== 'N/A') ? ` - ${info.rtc_temp}°C` : '';
+            if (info.rtc_battery_low) {
+                rtcStatusText = `⚠️ CẢNH BÁO: Pin yếu / Mất nguồn${tempStr}`;
+                rtcStatusClass = 'description disconnected';
+            } else {
+                rtcStatusText = `Tốt (Pin OK${tempStr})`;
+                rtcStatusClass = 'description connected';
+            }
+        }
+        listDiv.innerHTML += createItem(rtcIcon, 'Module RTC (DS3231)', rtcStatusText, rtcStatusClass);
         listDiv.innerHTML += createItem(lcdIcon, 'Màn hình LCD', info.lcd ? 'Đã kết nối' : 'Không tìm thấy', info.lcd ? 'description connected' : 'description disconnected');
         listDiv.innerHTML += createItem(mp3Icon, 'Module MP3', info.mp3 ? 'Đã kết nối' : 'Không tìm thấy', info.mp3 ? 'description connected' : 'description disconnected');
         listDiv.innerHTML += createItem(flashIcon, 'Bộ nhớ Flash', `${info.flash_usage || 'N/A'} % (${info.running_partition || ''})`);
@@ -3779,6 +3791,15 @@ function saveAutoRestartConfig() {
                 const rssiText = dev.rssi ? `${dev.rssi} dBm` : 'N/A';
                 const uptimeText = dev.uptime || 'N/A';
                 const ipText = dev.ip || 'N/A';
+                let satRtcHtml = 'N/A';
+                if (dev.rtc === false) {
+                    satRtcHtml = '<b style="color:#e74c3c;">Không tìm thấy</b>';
+                } else if (dev.rtc === true) {
+                    const tStr = (dev.rtc_temp && dev.rtc_temp !== 'N/A') ? ` (${dev.rtc_temp}°C)` : '';
+                    satRtcHtml = dev.rtc_battery_low
+                        ? `<b style="color:#e74c3c;">⚠️ Pin yếu / Mất nguồn${tStr}</b>`
+                        : `<b style="color:#2ecc71;">Pin OK${tStr}</b>`;
+                }
                 item.innerHTML = `
                     <div class="device-item-header">
                         <span class="device-name">${dev.name}</span>
@@ -3788,6 +3809,7 @@ function saveAutoRestartConfig() {
                         <span><span class="label">IP:</span> ${ipText}</span>
                         <span><span class="label">Sóng WiFi:</span> ${rssiText}</span>
                         <span style="grid-column: 1 / -1;"><span class="label">Uptime:</span> ${uptimeText}</span>
+                        <span style="grid-column: 1 / -1;"><span class="label">RTC DS3231:</span> ${satRtcHtml}</span>
                     </div>
                     <div class="device-actions">
                         <button class="device-action-btn cancel-btn" onclick="removeSatellite('${dev.name}')">Hủy</button>
