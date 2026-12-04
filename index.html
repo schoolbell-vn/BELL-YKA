@@ -3,9 +3,6 @@
 <head>
   <title>Hẹn Giờ Chuông Báo - Điều khiển Internet</title>
   <meta name="viewport" content="width=device-width,user-scalable=0" charset="utf-8">
-  <link rel="manifest" href="manifest.json">
-  <link rel="apple-touch-icon" href="icon-192.png">
-  <meta name="theme-color" content="#f1c40f">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/mqtt/5.1.3/mqtt.min.js" type="text/javascript"></script>
   
   <style type="text/css">
@@ -30,7 +27,8 @@
     border: none;
     background: transparent;
     box-shadow: none;
-    margin: 0 15px 15px 15px; /* Căn lề cho đồng bộ */
+    margin: 0 0 15px 0; /* [SỬA] Bỏ margin trái phải (về 0) để khung rộng ra */
+    width: 100%;
 }
 .scenario-setup-details > summary {
     display: flex;
@@ -529,8 +527,21 @@
     }
     /* [THÊM MỚI] CSS cho Nút Xóa Kịch Bản */
     .delete-scenario-button-container {
-        padding: 15px 0 5px 0; /* Căn lề cho nút xóa */
-    }
+    padding: 25px 15px 15px 15px;
+}
+
+.delete-scenario-button-container .logout-button {
+    background: linear-gradient(90deg, #3a1c1c 0%, #2c0f0f 100%);
+    border-left: 4px solid #e74c3c;
+    border-right: 4px solid #e74c3c;
+    color: #ff6b6b;
+    text-shadow: 0 0 8px rgba(231, 76, 60, 0.5);
+}
+
+.delete-scenario-button-container .logout-button:hover {
+    background: linear-gradient(90deg, #4a1919 0%, #3a1c1c 100%);
+    box-shadow: 0 8px 24px rgba(231, 76, 60, 0.3);
+}
             
     /* === CÀI ĐẶT NÚT GẠT (TOGGLE SWITCH) DẠNG BOX === */
     .toggle-actions-group {
@@ -670,127 +681,39 @@
 
     /* --- GIAO DIỆN LƯỚI "THÔNG MINH" CHO CÀI ĐẶT --- */
 /* --- GIAO DIỆN LƯỚI "THÔNG MINH" CHO CÀI ĐẶT --- */
-.settings-grid-container {
-    /* [SỬA ĐỔI] Giới hạn chiều cao và thêm thanh cuộn tự động */
-    max-height: 380px; 
-    overflow-y: auto;
-    padding-right: 5px; /* Thêm khoảng đệm nhỏ để thanh cuộn không quá sát */
-    padding-bottom: 30px; /* THÊM DÒNG NÀY: Tạo khoảng đệm ở cuối vùng cuộn */
+/* --- GIAO DIỆN LƯỚI "THÔNG MINH" CHO CÀI ĐẶT --- */
+    .settings-grid-container {
+        max-height: 380px; 
+        overflow-y: auto;
+        padding-right: 5px;
+        padding-bottom: 30px; 
+        opacity: 1;
+        transition: max-height 0.4s ease-in-out, opacity 0.3s ease-in-out;
+    }
+    .settings-grid-container::-webkit-scrollbar { width: 8px; }
+    .settings-grid-container::-webkit-scrollbar-track { background: #2c3e50; border-radius: 4px; }
+    .settings-grid-container::-webkit-scrollbar-thumb { background-color: #f1c40f; border-radius: 4px; border: 2px solid #2c3e50; }
+    .settings-grid-container.hidden { max-height: 0; opacity: 0; }
     
-    /* Giữ nguyên các thuộc tính cũ */
-    opacity: 1;
-    transition: max-height 0.4s ease-in-out, opacity 0.3s ease-in-out;
-}
-/* [THÊM MỚI] Tùy chỉnh giao diện thanh cuộn cho đồng bộ */
-.settings-grid-container::-webkit-scrollbar {
-    width: 8px;
-}
-.settings-grid-container::-webkit-scrollbar-track {
-    background: #2c3e50;
-    border-radius: 4px;
-}
-.settings-grid-container::-webkit-scrollbar-thumb {
-    background-color: #f1c40f;
-    border-radius: 4px;
-    border: 2px solid #2c3e50;
-}
-    .settings-grid-container.hidden {
-        max-height: 0;
-        opacity: 0;
-    }
-    .settings-grid {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 8px;
-        padding: 8px 0;
-    }
-    .setting-item {
-        background: #232526;
-        border: 1px solid #414345;
-        border-radius: 8px;
-        padding: 8px;
-        display: flex;
-        align-items: center;
-        transition: all 0.2s ease-in-out;
-    }
-    .setting-item:hover {
-        border-color: #f1c40f;
-        transform: translateY(-1px);
-    }
-    .setting-item.full-width {
-        grid-column: 1 / -1;
-    }
-    .setting-item-icon {
-        flex-shrink: 0;
-        margin-right: 10px;
-        color: #f1c40f;
-    }
-    .setting-item-icon svg {
-        width: 22px;
-        height: 22px;
-    }
-    .input-wrapper {
-        flex-grow: 1;
-        display: flex;
-        flex-direction: column;
-    }
-    .input-wrapper label {
-        font-size: 0.8em;
-        font-weight: 600;
-        color: #bdc3c7;
-        margin-bottom: 4px;
-    }
-    .unit-input {
-        display: flex;
-        align-items: center;
-    }
-    .unit-input input {
-        width: 100%;
-        margin-right: 8px;
-    }
-    .unit-input span {
-        font-size: 0.9em;
-        color: #bdc3c7;
-    }
-    .setting-item input[type="time"] {
-        width: 100%;
-        padding: 8px;
-        font-size: 0.9em;
-    }
-    /* [MỚI] CSS cho Hướng dẫn nhỏ */
-    .input-helper-text {
-        font-size: 0.75em;
-        color: #7f8c8d;
-        font-style: italic;
-        margin-top: 4px;
-        text-align: right;
-    }
-    .copy-button-container {
-        padding: 5px 5px 15px 5px;
-    }
-    .copy-button {
-        padding: 8px 12px;
-        font-size: 0.8em;
-        color: #fff;
-        border: none;
-        border-radius: 6px;
-        cursor: pointer;
-        transition: all 0.18s;
-        font-weight: 700;
-        box-shadow: 0 2px 8px rgba(0,0,0,0.2);
-        text-shadow: 0 1px 2px #00000044;
-        width: 100%;
-    }
-    .copy-button:active {
-        transform: scale(0.96);
-        filter: brightness(0.95);
-    }
-    .copy-button.sang {
-        background: linear-gradient(90deg, #16a085 0%, #43e97b 100%);
-    }
-    .copy-button.chieu {
-        background: linear-gradient(90deg, #2980b9 0%, #6dd5fa 100%);
-    }
+    .settings-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 8px 0; }
+    .setting-item { background: #232526; border: 1px solid #414345; border-radius: 8px; padding: 8px; display: flex; align-items: center; transition: all 0.2s ease-in-out; }
+    .setting-item:hover { border-color: #f1c40f; transform: translateY(-1px); }
+    .setting-item.full-width { grid-column: 1 / -1; }
+    .setting-item-icon { flex-shrink: 0; margin-right: 10px; color: #f1c40f; }
+    .setting-item-icon svg { width: 22px; height: 22px; }
+    .input-wrapper { flex-grow: 1; display: flex; flex-direction: column; }
+    .input-wrapper label { font-size: 0.8em; font-weight: 600; color: #bdc3c7; margin-bottom: 4px; }
+    .unit-input { display: flex; align-items: center; }
+    .unit-input input { width: 100%; margin-right: 8px; }
+    .unit-input span { font-size: 0.9em; color: #bdc3c7; }
+    .setting-item input[type="time"] { width: 100%; padding: 8px; font-size: 0.9em; }
+    
+    .input-helper-text { font-size: 0.75em; color: #7f8c8d; font-style: italic; margin-top: 4px; text-align: right; }
+    .copy-button-container { padding: 5px 5px 15px 5px; }
+    .copy-button { padding: 8px 12px; font-size: 0.8em; color: #fff; border: none; border-radius: 6px; cursor: pointer; transition: all 0.18s; font-weight: 700; box-shadow: 0 2px 8px rgba(0,0,0,0.2); text-shadow: 0 1px 2px #00000044; width: 100%; }
+    .copy-button:active { transform: scale(0.96); filter: brightness(0.95); }
+    .copy-button.sang { background: linear-gradient(90deg, #16a085 0%, #43e97b 100%); }
+    .copy-button.chieu { background: linear-gradient(90deg, #2980b9 0%, #6dd5fa 100%); }
 
     /* === Giao diện cho Modal Chung === */
     .modal-overlay {
@@ -1201,94 +1124,91 @@
         border-color: #3498db;
         box-shadow: 0 0 15px #3498db88;
     }
-
-    /* === [MỚI] Giao diện cho Modal Cài đặt Giao diện === */
+    /* === [ĐÃ LÀM ĐẸP] Giao diện cho Modal Cài đặt Giao diện === */
     #interface-settings-modal .modal-content {
-        max-width: 500px;
+        max-width: 550px;
+        background: linear-gradient(135deg, #232526, #2c3e50);
+        border-top: 5px solid #ab47bc; /* Tông viền tím đồng nhất nút bấm */
+        box-shadow: 0 10px 30px rgba(0,0,0,0.6);
     }
     #interface-settings-modal h4 {
         color: #ab47bc;
+        text-align: center;
+        font-weight: 900;
+        text-shadow: 0 0 12px rgba(171, 71, 188, 0.4);
+        letter-spacing: 1px;
     }
     .interface-table-container {
         max-height: 250px;
         overflow-y: auto;
-        border: 1px solid #414345;
-        border-radius: 8px;
+        border: 2px solid #414345;
+        border-radius: 10px;
+        background: #1a1c1d;
     }
-    .interface-table-container table {
-        width: 100%;
-        border-collapse: collapse;
-    }
+    /* Thanh cuộn cho bảng */
+    .interface-table-container::-webkit-scrollbar { width: 8px; }
+    .interface-table-container::-webkit-scrollbar-track { background: #2c3e50; }
+    .interface-table-container::-webkit-scrollbar-thumb { background-color: #ab47bc; border-radius: 4px; }
+
+    .interface-table-container table { width: 100%; border-collapse: collapse; }
     .interface-table-container th, .interface-table-container td {
-        padding: 8px;
+        padding: 10px;
         text-align: left;
         border-bottom: 1px solid #414345;
         font-size: 0.9em;
+        color: #bdc3c7;
     }
     .interface-table-container th {
-        background-color: #232526;
-        color: #ab47bc;
-        position: sticky;
-        top: 0;
-    }
-    .interface-table-container tbody tr {
-        cursor: pointer;
-        transition: background-color 0.2s;
-    }
-    .interface-table-container tbody tr:hover {
-        background-color: #34495e;
-    }
-    .interface-table-container tbody tr.selected-row {
         background-color: #ab47bc;
         color: #fff;
+        position: sticky;
+        top: 0;
+        font-weight: bold;
+        text-transform: uppercase;
     }
+    .interface-table-container tbody tr { cursor: pointer; transition: background-color 0.2s; }
+    .interface-table-container tbody tr:hover { background-color: rgba(171, 71, 188, 0.2); }
+    .interface-table-container tbody tr.selected-row {
+        background-color: rgba(171, 71, 188, 0.4);
+        border-left: 4px solid #ab47bc;
+        color: #fff;
+    }
+    .interface-table-container tbody tr.selected-row td { color: #fff; font-weight: bold; }
+
     .interface-controls {
         margin-top: 20px;
         padding: 15px;
-        background-color: #232526;
-        border-radius: 8px;
+        background-color: rgba(0, 0, 0, 0.2);
+        border-radius: 10px;
+        border: 1px solid #414345;
     }
-    .control-grid {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 15px;
-    }
-    .control-grid .full-width {
-        grid-column: 1 / -1;
-    }
-    .control-group {
-        display: flex;
-        flex-direction: column;
-    }
+    .control-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+    .control-grid .full-width { grid-column: 1 / -1; }
+    .control-group { display: flex; flex-direction: column; }
     .control-group label {
-        margin-bottom: 5px;
-        font-size: 0.8em;
-        color: #bdc3c7;
+        margin-bottom: 6px;
+        font-size: 0.85em;
+        color: #ab47bc;
         font-weight: bold;
+        text-transform: uppercase;
     }
     .control-group input, .control-group select {
         width: 100%;
-        padding: 8px;
-        border-radius: 6px;
-        border: 1px solid #7f8c8d;
-        background-color: #2c3e50;
+        padding: 10px;
+        border-radius: 8px;
+        border: 1px solid #ab47bc;
+        background-color: #232526;
         color: #ecf0f1;
-        font-size: 0.9em;
+        font-size: 0.95em;
+        transition: all 0.3s;
     }
-    .control-group input[type="color"] {
-        padding: 2px;
-        height: 38px;
+    .control-group input:focus, .control-group select:focus {
+        outline: none;
+        box-shadow: 0 0 10px rgba(171, 71, 188, 0.5);
     }
-    .interface-action-buttons {
-        display: flex;
-        gap: 10px;
-        margin-top: 15px;
-    }
-    /* === [PHẦN ĐÃ XÓA THEO YÊU CẦU] === */
-    /* .interface-action-buttons button { ... } ĐÃ XÓA */
-    /* .reset-btn { ... } ĐÃ XÓA */
-    /* .save-btn { ... } ĐÃ XÓA */
-    
+    .control-group input[type="color"] { padding: 2px; height: 40px; cursor: pointer; }
+    .interface-action-buttons { display: flex; gap: 10px; margin-top: 15px; }
+
     /* === [MỚI] GIAO DIỆN LỊCH NGHỈ LỄ === */
     .holiday-calendar-container {
         padding: 0 15px;
@@ -1638,14 +1558,15 @@
         color: #f1c40f;
     }
     .scenario-input-group input {
-        width: 100%;
-        padding: 10px;
-        border-radius: 6px;
-        border: 1px solid #7f8c8d;
-        background-color: #2c3e50;
-        color: #ecf0f1;
-        font-size: 1.1em;
-    }
+    width: 100%;
+    padding: 6px 10px; /* [SỬA] Giảm độ cao trên dưới từ 10px xuống 6px */
+    border-radius: 6px;
+    border: 1px solid #7f8c8d;
+    background-color: #2c3e50;
+    color: #ecf0f1;
+    font-size: 1em; /* [SỬA] Giảm cỡ chữ xuống 1em cho vừa vặn */
+    height: 38px; /* [THÊM] Cố định chiều cao chuẩn */
+}
     .scenario-helper-text {
         font-size: 0.8em;
         color: #7f8c8d;
@@ -1726,9 +1647,109 @@
         transform: none;
     }
     
+/* === FIX CỨNG GIAO DIỆN DANH SÁCH THIẾT BỊ === */
+.zone-selector {
+    width: 100%;
+    background: #232526;
+    padding: 0 !important; /* Ép sát viền */
+    border: 1px solid #414345;
+    border-radius: 8px;
+    margin-top: 5px;
+    overflow-y: auto;
+    text-align: left !important; /* Ép toàn bộ nội dung căn trái */
+}
+
+.zone-item {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    /* [SỬA] Giảm padding trên dưới xuống 4px cho gọn */
+    padding: 4px 0px 4px 5px; 
+    border-bottom: 1px solid #414345;
+    cursor: pointer;
+    text-align: left;
+    transition: background 0.2s;
+    min-height: 40px; /* Đảm bảo chiều cao tối thiểu để dễ bấm trên điện thoại */
+}
+
+.zone-item:last-child {
+    border-bottom: none;
+}
+
+.zone-checkbox {
+    width: 20px !important;
+    height: 20px !important;
+    margin-right: 10px !important; /* Cách chữ ra 10px */
+    margin-left: 0 !important;
+    accent-color: #f1c40f;
+    cursor: pointer;
+    flex-shrink: 0; /* Không bị co lại */
+}
+/* Thanh tiến độ đồng bộ nổi ở góc dưới hoặc trên */
+#sync-progress-bar-container {
+    position: fixed;
+    bottom: 80px; /* Nằm trên thanh Action Bar */
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%;
+    max-width: 400px;
+    background: #2c3e50;
+    padding: 15px;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.5);
+    border: 1px solid #f1c40f;
+    display: none; /* Mặc định ẩn */
+    z-index: 2000;
+    text-align: center;
+}
+#sync-progress-fill {
+    height: 10px;
+    background: linear-gradient(90deg, #f1c40f, #f39c12);
+    width: 0%;
+    border-radius: 5px;
+    transition: width 0.3s ease;
+    margin-top: 8px;
+}
+#sync-count-text {
+    color: #fff; font-weight: bold; font-size: 0.9em;
+}
+/* === CSS Phần 2: Tiêu đề Kịch Bản Hiện Tại === */
+    #title-saved-scenario {
+        text-align: center;
+        color: #f1c40f; 
+        text-transform: uppercase;
+        font-size: 0.95em;
+        font-weight: 800;
+        letter-spacing: 1px;
+        margin: 10px 15px 15px 15px;
+        padding-bottom: 10px;
+        border-bottom: 1px dashed #414345;
+    }
+
+    /* === CSS Phần 3: Khung trạng thái trống (Empty State) === */
+    #saved-scenario-placeholder {
+    background: rgba(35, 37, 38, 0.4);
+    border: 2px dashed #414345;
+    border-radius: 10px;
+    padding: 25px 15px;
+    color: #bdc3c7;
+    font-style: italic;
+    margin: 0 15px;
+    display: block;
+    }
+@keyframes highlightRow {
+    0% { background-color: #f1c40f; }
+    100% { background-color: transparent; }
+}
   </style>
 </head>
 <body>
+    <div id="sync-progress-bar-container">
+    <div id="sync-count-text">Đang đợi phản hồi... 0/0</div>
+    <div style="background: #444; border-radius: 5px; overflow: hidden; margin-top: 5px;">
+        <div id="sync-progress-fill"></div>
+    </div>
+</div>
     <div id="notification-area"></div>
 
   <div id="main">
@@ -1748,6 +1769,7 @@
         <button class="main-tab-button" onclick="openMainTab(event, 'tab-hen-gio')">⏱️ Hẹn Giờ</button>
         <button class="main-tab-button" onclick="openMainTab(event, 'tab-cai-dat')">⚙️ Cài Đặt</button>
         <button class="main-tab-button" onclick="openMainTab(event, 'tab-phat-nhac')">🎶 Phát Nhạc</button>
+        <button class="main-tab-button" onclick="openMainTab(event, 'tab-phat-thanh')">📢 Phát Thanh</button>
         <button class="main-tab-button" onclick="openMainTab(event, 'tab-he-thong')">🛠️ Hệ Thống</button>
       </div>
 
@@ -1788,6 +1810,24 @@
         </summary>
         
         <div class="details-content" style="padding-top: 20px; display: flex; flex-direction: column; gap: 15px;">
+           <div class="scenario-input-group">
+    <label>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C7.486 2 3.407 3.585 0 6l1.414 1.414C4.195 5.53 7.855 4 12 4s7.805 1.53 10.586 3.414L24 6C20.593 3.585 16.514 2 12 2zm0 4c-3.145 0-6.195 1.229-8.485 3.414L5.414 11.31C7.21 9.898 9.51 9 12 9s4.79 0.898 6.586 2.31l1.899-1.898C18.195 7.229 15.145 6 12 6zm0 5c-1.854 0-3.58.718-4.828 1.968L9.07 14.864C9.945 14.18 10.94 13.8 12 13.8s2.055 0.38 2.93 1.064l1.898-1.898C15.58 11.718 13.854 11 12 11zm0 4.2c-0.828 0-1.5 0.672-1.5 1.5s0.672 1.5 1.5 1.5 1.5-0.672 1.5-1.5-0.672-1.5-1.5-1.5z"></path></svg>
+        Áp dụng cho các thiết bị
+    </label>
+    
+    <div class="zone-selector" style="padding: 0; max-height: 200px; overflow-y: auto; margin-top: 5px;">
+        <div id="scenario-target-list">
+            <div style="text-align: center; color: #777;">Đang tải danh sách...</div>
+        </div>
+    </div>
+    
+    <div style="text-align: right; margin-top: 5px;">
+        <button type="button" onclick="toggleAllScenarioTargets()" style="background: none; border: none; color: #3498db; cursor: pointer; font-size: 0.85em; font-weight: bold;">
+            Chọn tất cả / Bỏ chọn
+        </button>
+    </div>
+</div>
             <div class="scenario-input-group">
                 <label for="scenario-start-time">
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.486 2 2 6.486 2 12s4.486 10 10 10 10-4.486 10-10S17.514 2 12 2zm0 18c-4.411 0-8-3.589-8-8s3.589-8 8-8 8 3.589 8 8-3.589 8-8 8z"></path><path d="M13 7h-2v5.414l3.293 3.293 1.414-1.414L13 11.586z"></path></svg>
@@ -1836,14 +1876,14 @@
         </div>
     </details>
 
-    <div id="saved-scenario-container" style="padding: 0; margin-top: 20px;">
-        <h5 id="title-saved-scenario" style="text-align: center; color: #3498db; text-transform: uppercase; margin: 10px 0 15px 0;">
+    <div id="saved-scenario-container" style="padding: 0; margin-top: 0px;">
+        <h5 id="title-saved-scenario">
             KỊCH BẢN HIỆN TẠI ĐANG LƯU TRÊN THIẾT BỊ
         </h5>
         <div id="saved-scenario-table-wrapper" style="max-height: 250px; overflow-y: auto; display: none;">
         </div>
-        <p id="saved-scenario-placeholder" class="list-placeholder" style="padding: 10px; display: block;">
-            Đang chờ dữ liệu từ thiết bị...
+        <p id="saved-scenario-placeholder" class="list-placeholder">
+            Không có kịch bản nào được lưu.
         </p>
         <div id="saved-scenario-priority" style="text-align: center; font-size: 0.9em; color: #bdc3c7; margin-top: 10px; font-style: italic;">
         </div>
@@ -2032,6 +2072,25 @@
         </div>
 
         <div id="tab-phat-nhac" class="main-tab-content">
+            <div class="sohoi-container" style="margin-top: 15px;">
+    <div style="background: #232526; border: 1px solid #f1c40f; border-radius: 8px; padding: 10px;">
+        <label style="color: #f1c40f; font-weight: bold; display: block; margin-bottom: 8px; text-align: center;">
+            CHỌN LOA PHÁT NHẠC
+        </label>
+        
+        <div class="zone-selector" style="padding: 0; max-height: 150px; overflow-y: auto; margin-top: 5px; border: 1px solid #414345; background: #232526;">
+            <div id="music-target-list">
+                <div style="text-align: center; color: #777; font-size: 0.9em;">Đang tải danh sách...</div>
+            </div>
+        </div>
+
+        <div style="text-align: right; margin-top: 5px;">
+            <button type="button" onclick="toggleAllMusicTargets()" style="background: none; border: none; color: #3498db; cursor: pointer; font-size: 0.85em;">
+                Chọn tất cả / Bỏ chọn
+            </button>
+        </div>
+    </div>
+</div>
             <div class="music-player-container" style="margin-top: 5px;">
               <details open>
                   <summary>
@@ -2042,9 +2101,23 @@
                     </summary>
                   <div class="details-content music-player-content">
                       <h5 id="title-music-playlist">DANH SÁCH PHÁT</h5>
+                        <div style="text-align: center; margin-bottom: 10px;">
+                            <button class="modern-btn test-button" onclick="handleMusicControl('refresh_playlist')" style="width: auto; display: inline-flex; padding: 5px 15px; font-size: 0.8em; height: 35px;">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M8 3a5 5 0 1 0 4.546 2.914.5.5 0 0 1 .908-.417A6 6 0 1 1 8 2v1z"/><path d="M8 4.466V.534a.25.25 0 0 1 .41-.192l2.36 1.966c.12.1.12.284 0 .384L8.41 4.658A.25.25 0 0 1 8 4.466z"/></svg>
+                                Tải danh sách từ thẻ nhớ
+                            </button>
+                        </div>
                       <div id="music-playlist-container">
                           <p class="list-placeholder">Đang chờ danh sách nhạc từ thiết bị...</p>
                       </div>
+                      <!-- BẮT ĐẦU ĐOẠN DÁN THÊM -->
+                      <div id="download-music-section" style="margin-top: 15px; padding: 10px; background: #232526; border-radius: 8px; border: 1px solid #f1c40f;">
+                          <h5 style="color: #f1c40f; text-align: center; margin-top: 0; margin-bottom: 10px;">TẢI NHẠC TỪ LINK VÀO VỆ TINH</h5>
+                          <input type="text" id="music-url-input" placeholder="Dán link file .mp3 trực tiếp vào đây..." style="width: 100%; padding: 8px; margin-bottom: 8px; border-radius: 5px; border: 1px solid #7f8c8d; background: #2c3e50; color: white;">
+                          <input type="text" id="music-filename-input" placeholder="Đặt tên bài (VD: quocka, chao_mung)" style="width: 100%; padding: 8px; margin-bottom: 8px; border-radius: 5px; border: 1px solid #7f8c8d; background: #2c3e50; color: white;">
+                          <button class="modern-btn" onclick="downloadMusicFromUrl()" style="background: #27ae60; color: white; height: 35px; font-size: 0.8em; margin-top: 5px;">☁️ Gửi lệnh tải về</button>
+                      </div>
+                      <!-- KẾT THÚC ĐOẠN DÁN THÊM -->
                       <div id="now-playing-info">
                           <span id="now-playing-title">Chưa có bài hát nào được chọn</span>
                       </div>
@@ -2122,7 +2195,112 @@
               </details>
             </div>
         </div>
+        <div id="tab-phat-thanh" class="main-tab-content">
+    <div style="padding: 15px;">
+        <h3 style="text-align: center; color: #f1c40f; text-transform: uppercase; margin-top: 0;">Phát Thanh Tự Động (AI)</h3>
+        <p style="text-align: center; color: #bdc3c7; font-size: 0.85em; margin-bottom: 20px;">
+            Nhập nội dung văn bản, hệ thống AI sẽ tự động đọc và phát ra các loa Vệ tinh.
+        </p>
+
+        <div style="background: #232526; border: 1px solid #414345; border-radius: 8px; padding: 15px; margin-bottom: 15px;">
+           <!-- TÙY CHỌN NHÀ CUNG CẤP AI VÀ GIỌNG ĐỌC -->
+        <!-- TÙY CHỌN NHÀ CUNG CẤP AI VÀ GIỌNG ĐỌC -->
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 15px; padding-bottom: 15px; border-bottom: 1px dashed #444;">
+            <div>
+                <label style="color: #f1c40f; font-weight: bold; display: block; margin-bottom: 5px;">Nhà cung cấp AI:</label>
+                <select id="tts-provider" onchange="updateVoiceOptions()" style="width: 100%; padding: 8px; border-radius: 6px; background: #2c3e50; color: #ecf0f1; border: 1px solid #f1c40f; font-weight: bold; outline: none;">
+                    <option value="google">Google (Miễn phí)</option>
+                    <option value="zalo">Zalo AI (Chuẩn VN)</option>
+                </select>
+            </div>
+            <div>
+                <label style="color: #f1c40f; font-weight: bold; display: block; margin-bottom: 5px;">Chọn giọng đọc:</label>
+                <select id="tts-voice" style="width: 100%; padding: 8px; border-radius: 6px; background: #2c3e50; color: #ecf0f1; border: 1px solid #f1c40f; font-weight: bold; outline: none;">
+                </select>
+            </div>
+            
+            <!-- Ô NHẬP ZALO KEY (Ẩn/Hiện) -->
+            <div id="api-key-container" style="grid-column: 1 / -1; display: none;">
+                <label style="color: #e74c3c; font-weight: bold; display: block; margin-bottom: 5px;">API Key (Zalo AI):</label>
+                <div style="display: flex; gap: 10px;">
+                    <input type="password" id="tts-api-key" placeholder="Nhập API Key Zalo AI..." style="flex-grow: 1; padding: 8px; border-radius: 6px; background: #2c3e50; color: #fff; border: 1px solid #e74c3c; outline: none;">
+                    <button type="button" onclick="saveApiKeyToESP()" style="background: #e74c3c; color: white; border: none; padding: 0 15px; border-radius: 6px; font-weight: bold; cursor: pointer; white-space: nowrap;">Lưu Key</button>
+                </div>
+            </div>
+
+            <!-- Ô NHẬP GEMINI KEY -->
+            <div id="gemini-api-key-container" style="grid-column: 1 / -1; margin-top: 5px;">
+                <label style="color: #9b59b6; font-weight: bold; display: block; margin-bottom: 5px;">API Key Gemini (AI viết lại):</label>
+                <div style="display: flex; gap: 10px;">
+                    <input type="password" id="gemini-api-key" placeholder="Nhập Key Gemini..." style="flex-grow: 1; padding: 8px; border-radius: 6px; background: #2c3e50; color: #fff; border: 1px solid #9b59b6; outline: none;">
+                    <button type="button" onclick="saveGeminiKeyToESP()" style="background: #9b59b6; color: white; border: none; padding: 0 15px; border-radius: 6px; font-weight: bold; cursor: pointer; white-space: nowrap;">Lưu Key</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- HÀNG 1: CÁC NÚT ĐIỀU KHIỂN AI -->
+        <div style="display: flex; gap: 10px; margin-bottom: 12px;">
+            <button id="btn-mic" onclick="toggleMicInput()" style="flex: 1; background: #e67e22; color: #fff; border: none; padding: 10px; border-radius: 6px; cursor: pointer; font-size: 0.9em; font-weight: bold; box-shadow: 0 2px 5px rgba(0,0,0,0.3); transition: all 0.2s;">🎤 Đọc bằng Miệng</button>
+            <button id="btn-gemini" onclick="optimizeTextWithGemini()" style="flex: 1; background: linear-gradient(90deg, #9b59b6, #8e44ad); color: #fff; border: none; padding: 10px; border-radius: 6px; cursor: pointer; font-size: 0.9em; font-weight: bold; box-shadow: 0 2px 5px rgba(0,0,0,0.3); transition: all 0.2s;">✨ Nhờ AI viết lại</button>
+        </div>
+
+        <!-- HÀNG 2: NHÃN -->
+        <label style="color: #bdc3c7; font-weight: bold; display: block; margin-bottom: 8px;">Nội dung thông báo:</label>
         
+        <!-- HÀNG 3: KHUNG VĂN BẢN -->
+        <textarea id="tts-text-input" rows="4" style="width: 100%; padding: 10px; border-radius: 6px; border: 1px solid #7f8c8d; background-color: #2c3e50; color: #ecf0f1; font-size: 1em; font-family: inherit; resize: none; outline: none;" placeholder="Bấm nút 🎤 để nói, hoặc nhập tay vào đây..."></textarea>
+        
+        <!-- TRẠNG THÁI MIC -->
+        <div id="mic-status" style="color: #e67e22; font-size: 0.85em; font-weight: bold; display: none; margin-top: 5px; text-align: center;">Đang nghe... Thầy hãy nói vào điện thoại.</div>
+        
+            <div style="margin-top: 15px; display: flex; align-items: center; gap: 15px; flex-wrap: wrap;">
+                <!-- Phần chọn số lần lặp -->
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <label style="color: #f1c40f; font-weight: bold; white-space: nowrap;">Số lần lặp:</label>
+                    <select id="tts-repeat-select" style="padding: 6px 12px; border-radius: 6px; border: 1px solid #f1c40f; background: #2c3e50; color: #ecf0f1; font-weight: bold; width: 120px;">
+                        <option value="1">1 lần</option>
+                        <option value="2">2 lần</option>
+                        <option value="3">3 lần</option>
+                        <option value="4">4 lần</option>
+                        <option value="5">5 lần</option>
+                    </select>
+                </div>
+                
+                <!-- Phần chọn âm lượng -->
+                <div style="display: flex; align-items: center; gap: 10px; flex-grow: 1;">
+                    <label style="color: #f1c40f; font-weight: bold; white-space: nowrap;">Âm lượng phát:</label>
+                    <input type="range" id="tts-volume-slider" min="0" max="100" value="80" style="flex-grow: 1; height: 8px; background: #414345; border-radius: 4px; outline: none; cursor: pointer;">
+                    <span id="tts-volume-val" style="color: #ecf0f1; font-weight: bold; width: 40px; text-align: right;">80%</span>
+                </div>
+            </div>
+            
+            <!-- Thêm đoạn script nhỏ này ngay dưới để số % nhảy theo thanh trượt -->
+            <script>
+                document.getElementById('tts-volume-slider').addEventListener('input', function(e) {
+                    document.getElementById('tts-volume-val').innerText = e.target.value + '%';
+                });
+            </script>
+        </div>
+
+        <div class="zone-selector" style="margin-bottom: 20px;">
+            <h4 style="margin: 0 0 10px 0; color: #f1c40f; text-align: center; border-bottom: 1px solid #444; padding-bottom: 5px;">CHỌN LOA PHÁT</h4>
+            <div id="tts-zone-list">
+                <!-- Danh sách loa sẽ được render tự động bằng JS -->
+                <div style="text-align: center; color: #777; padding: 10px;">Đang tải danh sách...</div>
+            </div>
+            <div style="text-align: right; margin-top: 5px;">
+                <button type="button" onclick="toggleAllTtsTargets()" style="background: none; border: none; color: #3498db; cursor: pointer; font-size: 0.85em; font-weight: bold;">
+                    Chọn tất cả / Bỏ chọn
+                </button>
+            </div>
+        </div>
+
+        <button id="btn-send-tts" class="modern-btn save-button" onclick="sendTtsRequest()" style="background: linear-gradient(90deg, #e74c3c, #c0392b); border-color: #c0392b; color: white;">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" style="margin-right: 8px;"><path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3z"/><path d="M17 11c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-3.08c3.39-.49 6-3.39 6-6.92h-2z"/></svg>
+            Phát Thông Báo Ngay
+        </button>
+    </div>
+</div>
         <div id="tab-he-thong" class="main-tab-content">
   <div class="button-section">
     
@@ -2176,17 +2354,36 @@
         </div>
 
         <div id="adv-tab-system" class="adv-modal-tab-content">
-            <div id="system-info-actions-list" class="actions-list">
-                </div>
+            <div id="system-info-actions-list" class="actions-list"></div>
+            <!-- NÚT XEM LOG Ở ĐÂY -->
+            <button class="action-btn" style="background-color: #3498db; width: 100%; height: 40px; margin-top: 15px;" onclick="requestSystemLog()">XEM NHẬT KÝ LỖI (LOG)</button>
         </div>
 
         <div id="adv-tab-reset-wifi" class="adv-modal-tab-content">
-            <div id="reset-wifi-actions-list" class="actions-list">
+            <h5>CÀI ĐẶT WIFI DỰ PHÒNG</h5>
+            <div class="actions-list">
+                <div class="control-group">
+                    <input type="text" id="backup-ssid-0" class="modal-input" placeholder="Tên WiFi 1..." style="margin-bottom: 5px;">
+                    <input type="password" id="backup-pass-0" class="modal-input" placeholder="Mật khẩu 1..." style="margin-bottom: 15px;">
                 </div>
+                <div class="control-group">
+                    <input type="text" id="backup-ssid-1" class="modal-input" placeholder="Tên WiFi 2..." style="margin-bottom: 5px;">
+                    <input type="password" id="backup-pass-1" class="modal-input" placeholder="Mật khẩu 2..." style="margin-bottom: 15px;">
+                </div>
+                <div class="control-group">
+                    <input type="text" id="backup-ssid-2" class="modal-input" placeholder="Tên WiFi 3..." style="margin-bottom: 5px;">
+                    <input type="password" id="backup-pass-2" class="modal-input" placeholder="Mật khẩu 3..." style="margin-bottom: 15px;">
+                </div>
+                <button class="action-btn" style="background-color: #3498db; width: 100%; height: 40px; margin-bottom: 15px;" onclick="saveBackupWifi()">LƯU WIFI DỰ PHÒNG</button>
+            </div>
+            <hr style="margin: 10px 0; background: #414345; height: 1px; opacity: 0.5;">
+            <h5>RESET WIFI VỆ TINH</h5>
+            <div id="reset-wifi-actions-list" class="actions-list"></div>
         </div>
 
         <div id="adv-tab-reset-esp" class="adv-modal-tab-content">
-    <h5>CẤU HÌNH TỰ ĐỘNG KHỞI ĐỘNG LẠI</h5>
+    <h5 style="text-align: center; color: #f39c12; margin: 10px 0 15px 0;">CẤU HÌNH TỰ ĐỘNG KHỞI ĐỘNG LẠI</h5>
+    
     <div class="actions-list" style="margin-bottom: 20px;">
         <div class="action-item" style="flex-direction: column; align-items: stretch; gap: 10px;">
             <div style="display: flex; align-items: center;">
@@ -2200,12 +2397,14 @@
             </div>
             
             <div style="display: flex; flex-direction: row; gap: 15px; padding-left: 45px; width: 100%;">
+                
                 <div class="control-group" style="flex: 1; min-width: 0;">
                     <label style="font-size: 0.8em; color: #bdc3c7; margin-bottom: 5px; display: block; white-space: nowrap;">Chọn thiết bị</label>
                     <select id="auto-restart-target-select" class="modal-input" style="padding: 8px; width: 100%; height: 40px; margin: 0;">
-                    <option value="MASTER">Máy chủ (Master)</option>
-                         </select>
+                        <option value="MASTER">Máy chủ (Master)</option>
+                    </select>
                 </div>
+
                 <div class="control-group" style="flex: 1; min-width: 0;">
                     <label style="font-size: 0.8em; color: #bdc3c7; margin-bottom: 5px; display: block; white-space: nowrap;">Chu kỳ (Ngày)</label>
                     <input type="number" id="auto-restart-days-input" class="modal-input" 
@@ -2232,12 +2431,18 @@
 
         <div id="adv-tab-change-pass" class="adv-modal-tab-content">
             <h5>THAY ĐỔI MẬT KHẨU QUẢN TRỊ</h5>
-            <div class="actions-list" style="gap: 15px; padding-top: 10px;">
-                <input type="password" id="old-admin-password" class="modal-input" placeholder="Mật khẩu cũ..." autocomplete="current-password">
-                <input type="password" id="new-admin-password" class="modal-input" placeholder="Mật khẩu mới..." autocomplete="new-password">
-                <input type="password" id="confirm-admin-password" class="modal-input" placeholder="Xác nhận mật khẩu mới..." autocomplete="new-password">
-                <button class="action-btn" style="width: 100%; height: 40px; font-size: 0.9em;" onclick="handleChangePassword()">Lưu Thay Đổi</button>
-            </div>
+           <div class="actions-list" style="gap: 15px; padding-top: 10px;">
+    <input type="password" id="old-admin-password" class="modal-input" placeholder="Mật khẩu cũ..." autocomplete="current-password">
+    <input type="password" id="new-admin-password" class="modal-input" placeholder="Mật khẩu mới..." autocomplete="new-password">
+    <input type="password" id="confirm-admin-password" class="modal-input" placeholder="Xác nhận mật khẩu mới..." autocomplete="new-password">
+    
+    <label style="display: flex; align-items: center; color: #bdc3c7; cursor: pointer; font-size: 0.9em; justify-content: flex-end;">
+        <input type="checkbox" onclick="toggleChangePassVisibility()" style="width: 18px; height: 18px; margin-right: 8px;">
+        Hiển thị mật khẩu
+    </label>
+
+    <button class="action-btn" style="width: 100%; height: 40px; font-size: 0.9em;" onclick="handleChangePassword()">Lưu Thay Đổi</button>
+</div>
         </div>
         
         <div id="adv-tab-ota" class="adv-modal-tab-content">
@@ -2277,15 +2482,22 @@
   </div>
 
   <div class="modal-overlay" id="password-modal-overlay">
-      <div class="modal-content">
-          <h4 id="password-modal-title">Xác thực quyền Quản trị</h4>
-          <p id="password-modal-description" style="text-align: center; margin-top: -10px; margin-bottom: 20px; color: #bdc3c7; font-size: 0.9em;">Vui lòng nhập mật khẩu để tiếp tục.</p>
-          <input type="password" id="admin-password-input" class="modal-input" placeholder="Mật khẩu quản trị..." autocomplete="current-password">
-          <div class="modal-buttons">
-              <button class="modal-cancel-btn" onclick="closePasswordModal()">Hủy</button>
-              <button class="modal-confirm-btn" onclick="confirmAction()">Xác nhận</button>
-          </div>
-      </div>
+     <div class="modal-content">
+    <h4 id="password-modal-title">Xác thực quyền Quản trị</h4>
+    <p id="password-modal-description" style="text-align: center; margin-top: -10px; margin-bottom: 20px; color: #bdc3c7; font-size: 0.9em;">Vui lòng nhập mật khẩu để tiếp tục.</p>
+    
+    <input type="password" id="admin-password-input" class="modal-input" placeholder="Mật khẩu quản trị..." autocomplete="current-password">
+    
+    <label style="display: flex; align-items: center; color: #bdc3c7; cursor: pointer; font-size: 0.9em; margin-bottom: 15px; justify-content: center;">
+        <input type="checkbox" onclick="toggleAdminPassVisibility()" style="width: 18px; height: 18px; margin-right: 8px;">
+        Hiển thị mật khẩu
+    </label>
+
+    <div class="modal-buttons">
+        <button class="modal-cancel-btn" onclick="closePasswordModal()">Hủy</button>
+        <button class="modal-confirm-btn" onclick="confirmAction()">Xác nhận</button>
+    </div>
+</div>
   </div>
 
   <div class="modal-overlay" id="conflict-modal-overlay">
@@ -2351,8 +2563,20 @@
         </div>
         <div class="modal-buttons">
             <button class="modal-cancel-btn" onclick="closeInterfaceSettingsModal()"><span id="interface-btn-close">Đóng</span></button>
+            <button class="modal-confirm-btn" onclick="saveInterfaceSettingsModal()" style="background-color: #ab47bc; color: white;">Lưu giao diện</button>
         </div>
     </div>
+  </div>
+  <!-- KHUNG XEM NHẬT KÝ (LOG) -->
+  <div class="modal-overlay" id="log-modal-overlay">
+      <div class="modal-content" style="max-width: 600px; width: 95%;">
+          <h4 style="color: #3498db; margin-bottom: 10px;">NHẬT KÝ HỆ THỐNG</h4>
+          <textarea id="log-content-area" readonly style="width: 100%; height: 300px; background: #1e1e1e; color: #ecf0f1; border: 1px solid #414345; border-radius: 8px; padding: 10px; font-family: monospace; font-size: 0.85em; resize: none; margin-bottom: 15px;"></textarea>
+          <div class="modal-buttons">
+              <button class="modal-cancel-btn" onclick="closeLogModal()">Đóng</button>
+              <button class="modal-confirm-btn" style="background-color: #e74c3c; color: white;" onclick="clearSystemLog()">Xóa Log</button>
+          </div>
+      </div>
   </div>
   <script>
    // [MỚI] HÀM ĐIỀU KHIỂN CÁC TAB CHÍNH
@@ -2440,17 +2664,18 @@
         const hasDuVao = scheduleObject.has_duvao_bell === undefined ? true : scheduleObject.has_duvao_bell;
 
         const startTime = timeToMinute(scheduleObject.gio);
-        const lessonTime = scheduleObject.tiethoc || 45;
-        const lessonCount = scheduleObject.sotiet || 0;
-        const prepareTime = hasDuVao ? (scheduleObject.duvaotiet || 3) : 0;
+        const lessonTimeStr = String(scheduleObject.tiethoc || '45');
+        const lessonTimes = lessonTimeStr.split(',').map(s => parseInt(s.trim()) || 45);
+        const lessonCount = parseInt(scheduleObject.sotiet) || 0;
+        const prepareTime = hasDuVao ? (parseInt(scheduleObject.duvaotiet) || 3) : 0;
 
-        const breakTimeStr = scheduleObject.rachoi || '5';
+        const breakTimeStr = String(scheduleObject.rachoi || '5');
         const breakTimes = breakTimeStr.split(',').map(s => parseInt(s.trim()) || 0);
 
-        const specialEventTime = hasSpecial ? (scheduleObject.chaoco || scheduleObject.chunhiem || 0) : 0;
-        const specialPrepareTime = hasSpecial ? (scheduleObject.prepare_after_special || 2) : 0;
+        const specialEventTime = hasSpecial ? (parseInt(scheduleObject.chaoco || scheduleObject.chunhiem) || 0) : 0;
+        const specialPrepareTime = hasSpecial ? (parseInt(scheduleObject.prepare_after_special) || 0) : 0;
 
-        if (startTime === 0 || lessonTime === 0 || lessonCount === 0) return null;
+        if (startTime === 0 || lessonCount === 0) return null;
 
         let totalDuration = 0;
         if (hasSpecial && specialEventTime > 0) {
@@ -2459,15 +2684,16 @@
                 totalDuration += specialPrepareTime;
             }
         }
-        
-        totalDuration += lessonTime * lessonCount;
 
-        for (let i = 0; i < lessonCount - 1; i++) {
-            const currentBreakTime = breakTimes[i] ?? breakTimes[breakTimes.length - 1];
-            if (currentBreakTime > 0) {
-                totalDuration += currentBreakTime;
-                if (prepareTime > 0) {
-                    totalDuration += prepareTime;
+        for (let i = 0; i < lessonCount; i++) {
+            totalDuration += (lessonTimes[i] ?? lessonTimes[lessonTimes.length - 1]);
+            if (i < lessonCount - 1) {
+                const currentBreakTime = breakTimes[i] ?? breakTimes[breakTimes.length - 1];
+                if (currentBreakTime > 0) {
+                    totalDuration += currentBreakTime;
+                    if (prepareTime > 0) {
+                        totalDuration += prepareTime;
+                    }
                 }
             }
         }
@@ -2609,59 +2835,7 @@
         showNotification("Đã tạo kịch bản xem trước. Nhấn 'Gửi Lệnh' để lưu.", "info");
     }
 
-    // [CHỈNH SỬA THEO YÊU CẦU] Hàm mới dùng để gửi lệnh (trước đây là addScenario)
-    async function sendScenario() {
-        if (!client || !client.connected) {
-            return showNotification("Chưa kết nối máy chủ!", 'error');
-        }
 
-        if (!previewedScenarioData) {
-            showNotification("Vui lòng nhấn 'Xem Trước Kịch Bản' trước khi gửi lệnh.", "error");
-            return;
-        }
-
-        const { scenario, days } = previewedScenarioData;
-
-        if (days.length === 0) {
-            return showNotification("Vui lòng chọn ít nhất một ngày để áp dụng kịch bản!", "error");
-        }
-        if (!scenario || scenario.length === 0) {
-            return; 
-        }
-
-        let userPriority = 'none'; 
-        const conflict = await checkForConflicts(scenario, days);
-
-        if (conflict.conflicting) {
-            const userChoice = await openConflictModal(conflict.message);
-            if (userChoice === 'cancel') {
-                showNotification("Đã hủy gửi lệnh do có xung đột.", "info");
-                return;
-            }
-            userPriority = userChoice;
-        }
-
-        // Đây là payload của MỘT kịch bản
-        const payload = {
-            scenario: scenario,
-            priority: userPriority,
-            days: days
-        };
-
-        // === [SỬA LỖI QUAN TRỌNG] ===
-        // Chúng ta gửi MỘT kịch bản đến topic "ADD" (THÊM)
-        const SCENARIO_ADD_TOPIC = "esp32/bell/scenario/add"; 
-        client.publish(SCENARIO_ADD_TOPIC, JSON.stringify(payload), { qos: 1 });
-        // ==============================
-
-        showNotification("Đã gửi lệnh THÊM kịch bản mới!", "success");
-        
-        // Không cần tự cập nhật localStorage, vì ESP32 sẽ gửi lại danh sách mới
-        // và hàm _load() sẽ xử lý (XÓA CÁC DÒNG LIÊN QUAN ĐẾN localStorage TỪ HÀM CŨ)
-        
-        document.getElementById('scenario-preview-table-container').innerHTML = '';
-        previewedScenarioData = null;
-    }
 
     // [THÊM MỚI] Hàm xóa kịch bản đã lưu
     function deleteSavedScenario() {
@@ -2676,9 +2850,6 @@
         // === [SỬA LỖI QUAN TRỌNG] ===
         // Gửi một chuỗi mảng rỗng "[]"
         const payload = "[]"; 
-        
-        // Gửi đến topic "SET" (để GHI ĐÈ/XÓA)
-        const SCENARIO_SET_TOPIC = "esp32/bell/scenario/set"; 
         client.publish(SCENARIO_SET_TOPIC, payload, { qos: 1 }); 
         // ==============================
         
@@ -2695,10 +2866,7 @@
             return showNotification("Chưa kết nối máy chủ!", 'error');
         }
         
-        // 1. Định nghĩa topic mới
-        const SCENARIO_DELETE_TOPIC = "esp32/bell/scenario/delete";
-        
-        // 2. Gửi đi VỊ TRÍ (index) của kịch bản cần xóa
+       // 2. Gửi đi VỊ TRÍ (index) của kịch bản cần xóa
         client.publish(SCENARIO_DELETE_TOPIC, String(index), { qos: 1 }); 
         
         showNotification(`Đã gửi lệnh xóa kịch bản #${index + 1}...`, 'info');
@@ -2711,32 +2879,81 @@
     let client, serverTime = null, targetDevice = null, targetAction = null, otaInProgress = false;
     let selectedDay = 't2', selectedSession = 'sang';
     let todaySchedule = []; 
-    const brokerUrl="wss://366af3ec40124749863257ecd2c62b3e.s1.eu.hivemq.cloud:8884/mqtt";
+    const brokerUrl="wss://8bdef73996bb4030affe9483eecde31b.s1.eu.hivemq.cloud:8884/mqtt";
     const options={username:"ngoctuyka",password:"Tu12345678@",clientId:"WebAppClient_"+parseInt(1e3*Math.random()),reconnectPeriod:2e3,protocolVersion: 4};
     
-    // TOPICS MQTT CŨ
-    const ONLINE_STATUS_TOPIC = "esp32/bell/status/online";
-    const DATA_STATUS_TOPIC = "esp32/bell/data/status";
-    const SET_DATA_TOPIC = "esp32/bell/data/set";
-    const GET_DATA_TOPIC = "esp32/bell/data/get";
-    const CONTROL_TOPIC = "esp32/bell/control";
-    const SYS_INFO_TOPIC = "esp32/bell/status/sysinfo";
-    const MANAGE_ADD_TOPIC = "esp32/bell/manage/add";
-    const MANAGE_REMOVE_TOPIC = "esp32/bell/manage/remove";
-    const MANAGE_STATUS_TOPIC = "esp32/bell/manage/status";
-    const COMMAND_ACK_TOPIC = "esp32/bell/command/ack";
-    const OTA_COMMAND_TOPIC = "esp32/bell/ota/command";
-    const OTA_DATA_TOPIC = "esp32/bell/ota/data";
-    const OTA_STATUS_TOPIC = "esp32/bell/ota/status";
-    const OTA_SATELLITE_COMMAND_TOPIC_PREFIX = "esp32/bell/ota/satellite/command/";
-    const OTA_SATELLITE_DATA_TOPIC_PREFIX = "esp32/bell/ota/satellite/data/";
-    const OTA_SATELLITE_STATUS_TOPIC = "esp32/bell/ota/satellite/status";
+    // [MỚI] Điền Mã Máy Chủ (MAC ID) của bộ thiết bị vào đây
+    // Ví dụ: "A1B2C3D4E5F6". Khi cài đặt cho khách, bạn chỉ cần sửa chuỗi này.
+    const MASTER_ID = "80B54EDE4668"; 
+    const BASE_TOPIC = "esp32/bell/" + MASTER_ID;
+
+    // CẬP NHẬT CÁC TOPIC MQTT THEO BASE_TOPIC MỚI
+    const ONLINE_STATUS_TOPIC = BASE_TOPIC + "/status/online";
+    const DATA_STATUS_TOPIC = BASE_TOPIC + "/data/status";
+    const SET_DATA_TOPIC = BASE_TOPIC + "/data/set";
+    const GET_DATA_TOPIC = BASE_TOPIC + "/data/get";
+    const CONTROL_TOPIC = BASE_TOPIC + "/control";
+    const SYS_INFO_TOPIC = BASE_TOPIC + "/status/sysinfo";
+    const MANAGE_ADD_TOPIC = BASE_TOPIC + "/manage/add";
+    const MANAGE_REMOVE_TOPIC = BASE_TOPIC + "/manage/remove";
+    const MANAGE_STATUS_TOPIC = BASE_TOPIC + "/manage/status";
+    const COMMAND_ACK_TOPIC = BASE_TOPIC + "/command/ack";
+    const OTA_COMMAND_TOPIC = BASE_TOPIC + "/ota/command";
+    const OTA_DATA_TOPIC = BASE_TOPIC + "/ota/data";
+    const OTA_STATUS_TOPIC = BASE_TOPIC + "/ota/status";
+    const OTA_SATELLITE_COMMAND_TOPIC_PREFIX = BASE_TOPIC + "/ota/satellite/command/";
+    const OTA_SATELLITE_DATA_TOPIC_PREFIX = BASE_TOPIC + "/ota/satellite/data/";
+    const OTA_SATELLITE_STATUS_TOPIC = BASE_TOPIC + "/ota/satellite/status";
     
-    // [MỚI] TOPICS MQTT CHO ĐIỀU KHIỂN NHẠC
-    const MUSIC_CONTROL_TOPIC = "esp32/bell/music/control";
-    const MUSIC_STATUS_TOPIC = "esp32/bell/music/status";
+    // TOPICS MQTT CHO ĐIỀU KHIỂN NHẠC
+    const MUSIC_CONTROL_TOPIC = BASE_TOPIC + "/music/control";
+    const MUSIC_STATUS_TOPIC = BASE_TOPIC + "/music/status";
+    const MUSIC_STORAGE_TOPIC = BASE_TOPIC + "/music/schedule_storage"; 
+    const SCENARIO_ADD_TOPIC = BASE_TOPIC + "/scenario/add";
+    const SCENARIO_SET_TOPIC = BASE_TOPIC + "/scenario/set";
+    const SCENARIO_DELETE_TOPIC = BASE_TOPIC + "/scenario/delete";
+    const LOG_STATUS_TOPIC = BASE_TOPIC + "/status/log";
+    // Biến lưu danh sách lịch (không dùng LocalStorage nữa)
+    let sharedMusicSchedules = [];
+    let hasInitialPlaylistLoaded = false;
+   
+    // --- [BIẾN MỚI] QUẢN LÝ NHẠC VÀ TIẾN TRÌNH ---
+        let selectedTrackToPlay = ""; // Lưu tên bài hát bạn vừa nhấn chọn
+        let currentPlayingTrack = ""; // Lưu tên bài hát hệ thống đang thực sự phát
+        let musicTimer = null;        // Bộ đếm thời gian
+        let audioCurrentTime = 0;     // Thời gian hiện tại (giây)
+        let audioTotalTime = 0;       // Tổng thời gian (giây)
+        let isMusicPlaying = false;   // Trạng thái đang phát hay dừng
 
+// Hàm tự động chạy thanh tiến trình (Giả lập để mượt mà)
+function startMusicTimer() {
+    if (musicTimer) clearInterval(musicTimer);
+    musicTimer = setInterval(() => {
+        if (isMusicPlaying) { // Đã gỡ bỏ điều kiện "khóa" audioTotalTime > 0
+            audioCurrentTime++; 
+            
+            // Nếu đã biết tổng thời gian thì không cho chạy lố
+            if (audioTotalTime > 0 && audioCurrentTime > audioTotalTime) {
+                audioCurrentTime = audioTotalTime;
+            }
 
+            // Cập nhật số giây lên giao diện ngay lập tức
+            document.getElementById('current-time').textContent = formatTime(audioCurrentTime);
+
+            // Cập nhật thanh trượt nếu đã có tổng thời gian
+            if (audioTotalTime > 0) {
+                const percent = (audioCurrentTime / audioTotalTime) * 100;
+                document.getElementById('music-progress-bar').value = percent;
+            }
+        }
+    }, 1000);
+}
+
+function stopMusicTimer() {
+    if (musicTimer) clearInterval(musicTimer);
+    musicTimer = null;
+}
+  
     function connectToMqtt(){
         console.log("Đang kết nối đến MQTT broker...");
         const schoolNameStatus = document.getElementById("school-name-status");
@@ -2754,7 +2971,9 @@
                 COMMAND_ACK_TOPIC, 
                 OTA_STATUS_TOPIC,
                 OTA_SATELLITE_STATUS_TOPIC,
-                MUSIC_STATUS_TOPIC // [MỚI] Đăng ký nhận topic trạng thái nhạc
+                MUSIC_STATUS_TOPIC,
+                MUSIC_STORAGE_TOPIC,
+                LOG_STATUS_TOPIC
             ];
             client.subscribe(topicsToSubscribe, {qos:1}, (err)=>{
                 if(err) {
@@ -2762,10 +2981,6 @@
                 } else {
                     console.log("Đăng ký nhận các topic thành công!");
                     client.publish(GET_DATA_TOPIC, '1', { qos: 1 });
-                    setTimeout(() => {
-                    console.log("Tự động gửi yêu cầu lấy thông tin hệ thống (Auto Reset)...");
-                    requestSystemInfo();
-                }, 500);
                 }
             });
         });
@@ -2786,6 +3001,12 @@
             }
             
             if (topic === DATA_STATUS_TOPIC && payloadString) {
+                // [THÊM MỚI] Ép giao diện hiển thị "Đã kết nối" ngay khi nhận được dữ liệu
+                const schoolNameStatus = document.getElementById("school-name-status");
+                schoolNameStatus.className = "status-color-connected";
+                document.getElementById('clock-wrapper').style.display = 'block';
+                
+                // Tải dữ liệu vào bảng
                 _load(payloadString);
             }
 
@@ -2802,6 +3023,10 @@
                 try {
                     const data = JSON.parse(payloadString);
                     renderDeviceLists(data.managed || [], data.discovered || []);
+                    
+                    // --- CẬP NHẬT DANH SÁCH LOA CHO CÁC TAB ---
+                    updateZoneLists(data.managed || []); 
+                    // ------------------------------------------
                 } catch(e) {
                     console.error("Lỗi parse JSON quản lý vệ tinh:", e);
                 }
@@ -2812,9 +3037,11 @@
                     const ack = JSON.parse(payloadString);
                     const message = `[${ack.name}] ${ack.message}`;
                     showNotification(message, ack.status || 'success');
+                    handleAckEvent(ack.name);
                 } catch (e) {
                     console.error("Lỗi parse JSON phản hồi lệnh:", e);
                 }
+                
             }
             
             if (topic === OTA_STATUS_TOPIC || topic === OTA_SATELLITE_STATUS_TOPIC) {
@@ -2838,8 +3065,13 @@
 
                     if (status.status === 'error') {
                         deviceStatusEl.style.color = '#e74c3c';
+                        resetOtaUi(false);
                     } else if (status.status === 'success') {
                         deviceStatusEl.style.color = '#2ecc71';
+                        resetOtaUi(false);
+                    } else if (status.status === 'cancelled') {
+                        deviceStatusEl.style.color = '#f39c12';
+                        resetOtaUi(false);
                     } else if (status.status === 'progress' || status.status === 'start') {
                         deviceStatusEl.style.color = '#3498db';
                     } else {
@@ -2857,6 +3089,32 @@
                     updateMusicPlayerUI(musicStatus);
                 } catch (e) {
                     console.error("Lỗi parse JSON trạng thái nhạc:", e);
+                }
+            }
+            if (topic === MUSIC_STORAGE_TOPIC) {
+                try {
+                    // Cập nhật biến toàn cục
+                    sharedMusicSchedules = JSON.parse(payloadString);
+                    if (!Array.isArray(sharedMusicSchedules)) sharedMusicSchedules = [];
+                    
+                    // Vẽ lại bảng ngay lập tức
+                    renderMusicScheduleTable(); 
+                    console.log("Đã đồng bộ danh sách lịch từ Server:", sharedMusicSchedules);
+                } catch (e) {
+                    console.error("Lỗi đọc danh sách lịch từ MQTT:", e);
+                }
+            }
+            // XỬ LÝ NHẬT KÝ LOG TRẢ VỀ
+            if (topic === LOG_STATUS_TOPIC) {
+                try {
+                    const data = JSON.parse(payloadString);
+                    if (data.type === "system_log") {
+                        const textArea = document.getElementById('log-content-area');
+                        textArea.value = data.content;
+                        textArea.scrollTop = textArea.scrollHeight; // Tự cuộn xuống đáy
+                    }
+                } catch (e) {
+                    console.error("Lỗi parse JSON log:", e);
                 }
             }
         });
@@ -2960,47 +3218,92 @@
     // Cập nhật nội dung lên giao diện
     countdownEl.innerHTML = message;
 }
-    // [THÊM MỚI] Hàm cập nhật danh sách bài hát cho các dropdown trong cài đặt
+    // [CẬP NHẬT TỪ BẢN LAN] Hàm cập nhật danh sách bài hát cho thẻ select
     function updateTrackSelectors(playlist) {
         const bellTypes = ['batdau', 'vaotiet', 'rachoi', 'duvao'];
         bellTypes.forEach(type => {
             const select = document.getElementById(`sohoi_${type}_track`);
             if (select) {
-                const currentVal = select.value;
+                let valueToRestore = select.value;
+                if (!valueToRestore && window.allData && window.allData.sohoi && window.allData.sohoi[type]) {
+                    valueToRestore = window.allData.sohoi[type].track;
+                }
+
                 select.innerHTML = '<option value="">-- Chọn file nhạc --</option>';
-                playlist.forEach(track => {
-                    const option = document.createElement('option');
-                    option.value = track;
-                    option.textContent = track;
-                    select.appendChild(option);
-                });
-                // Khôi phục giá trị đã chọn nếu còn tồn tại
-                if (playlist.includes(currentVal)) {
-                    select.value = currentVal;
+                if (playlist && Array.isArray(playlist)) {
+                    playlist.forEach(track => {
+                        const option = document.createElement('option');
+                        option.value = track;
+                        option.textContent = track;
+                        select.appendChild(option);
+                    });
+                }
+                
+                if (valueToRestore) {
+                    const exists = Array.from(select.options).some(opt => opt.value === valueToRestore);
+                    if (exists) {
+                        select.value = valueToRestore;
+                    }
                 }
             }
         });
     }
 
-    // [CẬP NHẬT] CÁC HÀM ĐIỀU KHIỂN VÀ CẬP NHẬT GIAO DIỆN NHẠC
+    // [CẬP NHẬT TỪ BẢN LAN] Giao diện Music Player
     function updateMusicPlayerUI(status) {
-        // Cập nhật danh sách phát (playlist)
+        const titleEl = document.getElementById('title-music-playlist');
+        if (status.device) {
+            titleEl.innerHTML = `DANH SÁCH PHÁT <span style="color: #f1c40f; font-size: 0.8em;">(Nguồn: ${status.device})</span>`;
+        }
+
         const playlistContainer = document.getElementById('music-playlist-container');
-        const trackSelect = document.getElementById('schedule-music-track-select');
+        const trackSelect = document.getElementById('schedule-music-track-select'); 
+
         if (status.playlist && Array.isArray(status.playlist)) {
-            playlistContainer.innerHTML = '';
+            playlistContainer.innerHTML = ''; 
             trackSelect.innerHTML = '<option value="">-- Chọn bài hát --</option>';
-            if(status.playlist.length === 0) {
-                 playlistContainer.innerHTML = '<p class="list-placeholder">Không tìm thấy file nhạc nào trên thẻ nhớ.</p>';
+
+            if (status.playlist.length === 0) {
+                playlistContainer.innerHTML = '<p class="list-placeholder">Không tìm thấy file nhạc.</p>';
             } else {
                 status.playlist.forEach(track => {
                     const item = document.createElement('div');
                     item.className = 'playlist-item';
-                    item.textContent = track;
-                    item.onclick = () => handleMusicControl('play_track', track);
+                    item.style.display = 'flex';
+                    item.style.justifyContent = 'space-between';
+                    item.innerHTML = `
+                        <span style="flex-grow:1; overflow:hidden; text-overflow:ellipsis;">${track}</span>
+                        <div>
+                            <span style="color:#f39c12; padding: 0 10px; font-weight:bold; cursor:pointer;" onclick="event.stopPropagation(); renameMusicTrack('${track}')">✏️</span>
+                            <span style="color:#e74c3c; padding: 0 10px; font-weight:bold; cursor:pointer;" onclick="event.stopPropagation(); deleteMusicTrack('${track}')">🗑️</span>
+                        </div>
+                    `;
+
                     if (track === status.current_track) {
                         item.classList.add('playing');
+                        currentPlayingTrack = track; 
+                    } else if (track === selectedTrackToPlay) {
+                        item.style.backgroundColor = "#3498db";
+                        item.style.color = "#fff";
+                        item.style.fontWeight = "bold";
                     }
+
+                    item.onclick = function() {
+                        document.querySelectorAll('.playlist-item').forEach(el => {
+                            el.classList.remove('playing');
+                            el.style.backgroundColor = "";
+                            el.style.color = "";
+                        });
+                        selectedTrackToPlay = track;
+                        this.style.backgroundColor = "#3498db";
+                        this.style.color = "#fff";
+                        this.style.fontWeight = "bold";
+                        document.getElementById('now-playing-title').textContent = "Đã chọn: " + track;
+                        document.getElementById('now-playing-title').style.color = "#3498db";
+                        document.getElementById('play-icon').style.display = 'block';
+                        document.getElementById('pause-icon').style.display = 'none';
+                    };
+
                     playlistContainer.appendChild(item);
 
                     const option = document.createElement('option');
@@ -3009,95 +3312,152 @@
                     trackSelect.appendChild(option);
                 });
             }
-
-            // [THÊM MỚI] Gọi hàm cập nhật các dropdown trong cài đặt
-            updateTrackSelectors(status.playlist);
+            if(typeof updateTrackSelectors === 'function') updateTrackSelectors(status.playlist);
         }
 
-        // Cập nhật thông tin bài hát đang phát
-        document.getElementById('now-playing-title').textContent = status.current_track || 'Chưa có bài hát nào được chọn';
-
-        // Cập nhật nút Play/Pause
-        const playIcon = document.getElementById('play-icon');
-        const pauseIcon = document.getElementById('pause-icon');
-        if (status.status === 'playing') {
-            playIcon.style.display = 'none';
-            pauseIcon.style.display = 'block';
-        } else {
-            playIcon.style.display = 'block';
-            pauseIcon.style.display = 'none';
-        }
-
-        // Cập nhật thanh tiến trình và thời gian
-        document.getElementById('music-progress-bar').value = status.progress || 0;
-        document.getElementById('current-time').textContent = formatTime(status.current_time_s || 0);
-        document.getElementById('total-time').textContent = formatTime(status.total_time_s || 0);
-
-        // Cập nhật thanh âm lượng
-        document.getElementById('volume-slider').value = status.volume === undefined ? 50 : Math.round(status.volume / 30 * 100);
-
-        // Cập nhật các chế độ phát
-        document.getElementById('shuffle-btn').classList.toggle('active', status.shuffle_mode || false);
-        document.getElementById('repeat-btn').classList.toggle('active', status.repeat_mode || false);
-        
-        // Cập nhật bảng hẹn giờ
-        const scheduleTableBody = document.querySelector('#music-schedule-table tbody');
-        scheduleTableBody.innerHTML = '';
-        if (status.schedules && Array.isArray(status.schedules)) {
-            status.schedules.forEach((sch, index) => {
-                const row = scheduleTableBody.insertRow();
-                row.innerHTML = `
-                    <td>${sch.time}</td>
-                    <td>${sch.track_name}</td>
-                    <td>${sch.days.join(', ')}</td>
-                    <td><button class="delete-schedule-btn" onclick="deleteMusicSchedule(${index})">Xóa</button></td>
-                `;
-            });
-        }
-    }
-
-    function handleMusicControl(command, value = null) {
-        if (!client || !client.connected) return showNotification("Chưa kết nối máy chủ!", 'error');
-        const payload = { command: command };
-        if (value !== null) {
-             if (command === 'set_volume') {
-                payload.value = Math.round(parseInt(value) / 100 * 30);
-            } else {
-                payload.value = value;
+        if (status.current_track) {
+            currentPlayingTrack = status.current_track;
+            if (selectedTrackToPlay === "") {
+                document.getElementById('now-playing-title').textContent = currentPlayingTrack;
+                document.getElementById('now-playing-title').style.color = "#f1c40f";
             }
         }
-        client.publish(MUSIC_CONTROL_TOPIC, JSON.stringify(payload), { qos: 1 });
+
+        // --- ĐÂY LÀ ĐOẠN SỬA LỖI CON CHẠY NHẠC ---
+if (status.total_time_s !== undefined && status.total_time_s > 0) {
+    audioTotalTime = status.total_time_s;
+    document.getElementById('total-time').textContent = formatTime(audioTotalTime);
+}
+
+if (status.current_time_s !== undefined) {
+    // Đồng bộ nếu lệch quá 2 giây, hoặc thời gian web đang là 0 (bài mới)
+    if (audioCurrentTime === 0 || Math.abs(audioCurrentTime - status.current_time_s) > 2) {
+        audioCurrentTime = status.current_time_s;
+        document.getElementById('current-time').textContent = formatTime(audioCurrentTime);
+        if (audioTotalTime > 0) {
+            document.getElementById('music-progress-bar').value = (audioCurrentTime / audioTotalTime) * 100;
+        }
     }
-    
+}
+
+if (status.status === 'playing') {
+    isMusicPlaying = true;
+    if (!musicTimer) startMusicTimer();
+    document.getElementById('play-icon').style.display = 'none';
+    document.getElementById('pause-icon').style.display = 'block';
+} else if (status.status === 'stopped' || status.status === 'paused') {
+    isMusicPlaying = false;
+    stopMusicTimer();
+    if (selectedTrackToPlay === "" || selectedTrackToPlay === currentPlayingTrack) {
+        document.getElementById('play-icon').style.display = 'block';
+        document.getElementById('pause-icon').style.display = 'none';
+    }
+}
+// ----------------------------------------
+
+        if (status.volume !== undefined) {
+            document.getElementById('volume-slider').value = Math.round(status.volume / 30 * 100);
+        }
+        if(document.getElementById('shuffle-btn')) document.getElementById('shuffle-btn').classList.toggle('active', status.shuffle_mode || false);
+        if(document.getElementById('repeat-btn')) document.getElementById('repeat-btn').classList.toggle('active', status.repeat_mode || false);
+    }
+
     function togglePlayMode(mode) {
         handleMusicControl(`toggle_${mode}`);
     }
 
-    function addMusicSchedule() {
-        const time = document.getElementById('schedule-music-time').value;
-        const track = document.getElementById('schedule-music-track-select').value;
-        const selectedDays = Array.from(document.querySelectorAll('input[name="music-day"]:checked')).map(cb => cb.value);
+   // --- BẮT ĐẦU HÀM MỚI ---
+// --- [BƯỚC 5] HÀM THÊM LỊCH (ĐÃ NÂNG CẤP ĐỒNG BỘ ĐÁM MÂY) ---
+function addMusicSchedule() {
+    // 1. Lấy dữ liệu từ Form nhập liệu
+    const timeInput = document.getElementById('schedule-music-time');
+    const trackSelect = document.getElementById('schedule-music-track-select');
+    const time = timeInput.value;
+    const track = trackSelect.value;
+    
+    // Lấy các ngày đã tích chọn
+    const selectedCheckboxes = document.querySelectorAll('input[name="music-day"]:checked');
+    const selectedDays = Array.from(selectedCheckboxes).map(cb => cb.value);
 
-        if (!time || !track || selectedDays.length === 0) {
-            return showNotification("Vui lòng điền đầy đủ thông tin hẹn giờ!", "error");
-        }
+    // 2. Kiểm tra lỗi nhập liệu
+    if (!time) return showNotification("⚠️ Vui lòng chọn thời gian!", "error");
+    if (!track) return showNotification("⚠️ Vui lòng chọn bài hát!", "error");
+    if (selectedDays.length === 0) return showNotification("⚠️ Vui lòng chọn ít nhất 1 ngày!", "error");
 
-        const schedule = { time: time, track_name: track, days: selectedDays };
-        handleMusicControl('schedule_add', schedule);
+    // 3. Kiểm tra xem đã chọn Loa nào chưa
+    const musicCheckboxes = document.querySelectorAll('.music-cb:checked');
+    if (musicCheckboxes.length === 0) {
+        const container = document.querySelector('.sohoi-container');
+        if(container) container.scrollIntoView({behavior: "smooth"});
+        return showNotification("⚠️ Vui lòng tích chọn Loa/Vệ tinh ở danh sách bên trên trước!", "error");
     }
 
-    function deleteMusicSchedule(index) {
-        if (confirm(`Bạn có chắc muốn xóa lịch phát này không?`)) {
-            handleMusicControl('schedule_remove', index);
-        }
+    // 4. Tạo đối tượng lịch mới
+    const newSchedule = { 
+        time: time, 
+        track_name: track, 
+        days: selectedDays 
+    };
+    
+    // 5. Thêm vào danh sách chung (Biến toàn cục)
+    sharedMusicSchedules.push(newSchedule);
+    
+    // 6. [QUAN TRỌNG NHẤT] Gửi danh sách mới lên MQTT với chế độ LƯU GIỮ (retain: true)
+    // Server sẽ giữ tin nhắn này lại, máy khác mở lên sẽ tải về được ngay
+    client.publish(MUSIC_STORAGE_TOPIC, JSON.stringify(sharedMusicSchedules), { qos: 1, retain: true });
+
+    // 7. Gửi lệnh thực thi xuống cho ESP32 (Vệ tinh) để nó biết mà làm
+    handleMusicControl('schedule_add', newSchedule);
+
+    // 8. Cập nhật giao diện bảng ngay lập tức
+    renderMusicScheduleTable();
+
+    // 9. Hiệu ứng nút bấm cho đẹp (Đổi màu xanh)
+    const btn = document.querySelector('button[onclick="addMusicSchedule()"]');
+    if(btn) {
+        const originalText = btn.innerText;
+        const originalColor = btn.style.backgroundColor;
+        btn.innerText = "✅ Đã Lưu & Đồng bộ!";
+        btn.style.backgroundColor = "#27ae60"; 
+        setTimeout(() => {
+            btn.innerText = originalText;
+            btn.style.backgroundColor = originalColor || "#ab47bc"; 
+        }, 1500);
     }
+
+    // 10. Reset các ô chọn ngày để nhập tiếp cho nhanh
+    document.querySelectorAll('input[name="music-day"]').forEach(cb => cb.checked = false);
+    
+    showNotification("Đã lưu và đồng bộ lên đám mây!", "success");
+}
+// --- KẾT THÚC HÀM MỚI ---
+    // --- [BƯỚC 6] HÀM XÓA LỊCH (ĐÃ NÂNG CẤP ĐỒNG BỘ ĐÁM MÂY) ---
+function deleteMusicSchedule(index) {
+    if (confirm(`Bạn có chắc muốn xóa lịch phát này không? Mọi người đều sẽ thấy nó bị xóa.`)) {
+        
+        // 1. Gửi lệnh xóa cho ESP32 (Vệ tinh)
+        // Lưu ý: ESP32 xóa theo số thứ tự (index)
+        handleMusicControl('schedule_remove', index);
+        
+        // 2. Xóa khỏi danh sách chung trên Web
+        sharedMusicSchedules.splice(index, 1); 
+        
+        // 3. [QUAN TRỌNG] Gửi danh sách MỚI (đã xóa bớt) lên MQTT để cập nhật "Database"
+        client.publish(MUSIC_STORAGE_TOPIC, JSON.stringify(sharedMusicSchedules), { qos: 1, retain: true });
+        
+        // 4. Vẽ lại bảng
+        renderMusicScheduleTable();
+        
+        showNotification("Đã xóa và cập nhật đồng bộ.", "info");
+    }
+}
 
     function formatTime(seconds) {
-        if (isNaN(seconds) || seconds < 0) return "00:00";
-        const min = Math.floor(seconds / 60);
-        const sec = Math.floor(seconds % 60);
-        return `${String(min).padStart(2, '0')}:${String(sec).padStart(2, '0')}`;
-    }
+    if (isNaN(seconds) || seconds < 0) return "00:00";
+    const min = Math.floor(seconds / 60);
+    const sec = Math.floor(seconds % 60);
+    return `${String(min).padStart(2, '0')}:${String(sec).padStart(2, '0')}`;
+}
 
     // =======================================================
 
@@ -3122,25 +3482,28 @@
     
     function openAdvancedSettingsModal() {
         document.getElementById('advanced-settings-modal').classList.add('visible');
-        if (document.getElementById('adv-tab-system').classList.contains('active')) {
-            requestSystemInfo();
-        }
+        // Mở bảng cài đặt lên là tự động hỏi ESP32 lấy thông tin luôn cho chắc chắn
+        requestSystemInfo();
     }
-    function closeAdvancedSettingsModal() {
-        document.getElementById('advanced-settings-modal').classList.remove('visible');
+
+    function closeAdvancedSettingsModal() { 
+        document.getElementById('advanced-settings-modal').classList.remove('visible'); 
     }
+
     function switchAdvTab(evt, tabName) {
         document.querySelectorAll('.adv-modal-tab').forEach(tab => tab.classList.remove('active'));
         document.querySelectorAll('.adv-modal-tab-content').forEach(content => content.classList.remove('active'));
-        evt.currentTarget.classList.add('active');
+        evt.currentTarget.classList.add('active'); 
         document.getElementById(tabName).classList.add('active');
         
-        if (tabName === 'adv-tab-system' || tabName === 'adv-tab-reset-esp') {
-            requestSystemInfo(); // Gửi lệnh lấy dữ liệu từ ESP
+        // ---> SỬA Ở ĐÂY: Thêm 'adv-tab-reset-wifi' vào danh sách cần hỏi dữ liệu
+        if (tabName === 'adv-tab-system' || tabName === 'adv-tab-reset-esp' || tabName === 'adv-tab-reset-wifi') {
+            requestSystemInfo(); 
         }
     }
-    function saveAutoRestartConfig() {
-    // 1. Lấy thiết bị đích (Máy chủ hay Vệ tinh?)
+    // [MỚI] Hàm gửi lệnh lưu cấu hình Auto Restart
+function saveAutoRestartConfig() {
+    // 1. Lấy thiết bị đích từ ô chọn (vừa tạo ở Bước 1)
     const targetSelect = document.getElementById('auto-restart-target-select');
     const target = targetSelect ? targetSelect.value : "MASTER"; 
     
@@ -3152,6 +3515,7 @@
         return;
     }
     
+    // Nếu nhập ngày > 0 mà không chọn giờ, báo lỗi
     if (days > 0 && !timeVal) {
         showNotification("Vui lòng chọn giờ thực hiện!", "error");
         return;
@@ -3164,20 +3528,21 @@
         minute = parseInt(parts[1]);
     }
     
+    // 2. Gửi lệnh xuống ESP32
     if (client && client.connected) {
         const payload = {
             command: "SET_AUTO_RESTART",
-            target: target, // <--- GỬI KÈM TÊN THIẾT BỊ ĐÍCH
+            target: target, // <--- QUAN TRỌNG: Gửi kèm tên thiết bị đích
             days: parseInt(days),
             hour: hour,
             minute: minute
         };
         
-        // Gửi lệnh đi
         client.publish(CONTROL_TOPIC, JSON.stringify(payload), { qos: 1 });
         showNotification(`Đã gửi cấu hình Auto Reset cho: ${target}`, "success");
 
-        // Chỉ lưu LocalStorage nếu là Master (để hiển thị nhanh lần sau)
+        // 3. Chỉ lưu vào LocalStorage nếu là Master (để lần sau mở web lên thấy ngay)
+        // Các vệ tinh không lưu vào đây để tránh nhầm lẫn
         if (target === "MASTER") {
             localStorage.setItem("autoRestartConfig", JSON.stringify({
                 days: parseInt(days),
@@ -3191,10 +3556,13 @@
     }
 }
     function renderSystemInfo(info) {
-        
-        
-        // 1. CẬP NHẬT CÁC Ô NHẬP LIỆU AUTO RESET (Phần Mới)
-        // Cập nhật số ngày
+        if (!info) return;
+        // --- [PHẦN 0] CẬP NHẬT Ô NHẬP WIFI DỰ PHÒNG ---
+        if (info.backup_ssid0 !== undefined) { const el = document.getElementById('backup-ssid-0'); if (el) el.value = info.backup_ssid0; }
+        if (info.backup_ssid1 !== undefined) { const el = document.getElementById('backup-ssid-1'); if (el) el.value = info.backup_ssid1; }
+        if (info.backup_ssid2 !== undefined) { const el = document.getElementById('backup-ssid-2'); if (el) el.value = info.backup_ssid2; }
+
+        // --- [PHẦN 1] CẬP NHẬT CÁC Ô NHẬP LIỆU AUTO RESET ---
         if (info.restart_days !== undefined) {
             const dayInput = document.getElementById('auto-restart-days-input');
             if (dayInput) {
@@ -3202,20 +3570,19 @@
             }
         }
         
-        // Cập nhật giờ thực hiện (Định dạng HH:MM)
         if (info.restart_hour !== undefined && info.restart_minute !== undefined) {
             const timeInput = document.getElementById('auto-restart-time-input');
             if (timeInput) {
-                // Chuyển đổi số thành chuỗi 2 ký tự (ví dụ: 1 -> "01")
                 const h = String(info.restart_hour).padStart(2, '0');
                 const m = String(info.restart_minute).padStart(2, '0');
                 timeInput.value = `${h}:${m}`;
             }
         }
 
-        // 2. VẼ DANH SÁCH THÔNG TIN HỆ THỐNG (Phần Cũ)
+        // --- [PHẦN 2] VẼ DANH SÁCH THÔNG TIN HỆ THỐNG (Giữ nguyên giao diện cũ) ---
         const listDiv = document.getElementById('system-info-actions-list');
         if (!listDiv) return;
+
         listDiv.innerHTML = ''; 
 
         const createItem = (icon, title, value, valueClass = '') => {
@@ -3230,7 +3597,6 @@
             `;
         };
 
-        // Định nghĩa các Icon (SVG)
         const wifiIcon = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C7.486 2 3.407 3.585 0 6l1.414 1.414C4.195 5.53 7.855 4 12 4s7.805 1.53 10.586 3.414L24 6C20.593 3.585 16.514 2 12 2zm0 4c-3.145 0-6.195 1.229-8.485 3.414L5.414 11.31C7.21 9.898 9.51 9 12 9s4.79 0.898 6.586 2.31l1.899-1.898C18.195 7.229 15.145 6 12 6zm0 5c-1.854 0-3.58.718-4.828 1.968L9.07 14.864C9.945 14.18 10.94 13.8 12 13.8s2.055 0.38 2.93 1.064l1.898-1.898C15.58 11.718 13.854 11 12 11zm0 4.2c-0.828 0-1.5 0.672-1.5 1.5s0.672 1.5 1.5 1.5 1.5-0.672 1.5-1.5-0.672-1.5-1.5-1.5z"></path></svg>';
         const ipIcon = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.486 2 2 6.486 2 12s4.486 10 10 10 10-4.486 10-10S17.514 2 12 2zm-1.999 14.413-3.713-3.713 1.414-1.414 2.299 2.299 4.949-4.95 1.414 1.414-6.363 6.364z"></path></svg>';
         const rtcIcon = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.486 2 2 6.486 2 12s4.486 10 10 10 10-4.486 10-10S17.514 2 12 2zm0 18c-4.411 0-8-3.589-8-8s3.589-8 8-8 8 3.589 8 8-3.589 8-8 8z"></path><path d="M13 7h-2v5.414l3.293 3.293 1.414-1.414L13 11.586z"></path></svg>';
@@ -3239,35 +3605,11 @@
         const ramIcon = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M4 5h16v2H4zm0 4h16v2H4zm0 4h16v2H4zm0 4h16v2H4z"></path></svg>';
         const mp3Icon = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"></path></svg>';
         
-        // Thêm các dòng thông tin vào danh sách
         listDiv.innerHTML += createItem(wifiIcon, 'Tên WiFi (SSID)', info.ssid || 'N/A');
         listDiv.innerHTML += createItem(ipIcon, 'Địa chỉ IP', info.ip || 'N/A');
-        
-        // Module RTC
-        listDiv.innerHTML += createItem(
-            rtcIcon, 
-            'Module RTC', 
-            info.rtc ? 'Đã kết nối' : 'Không tìm thấy', 
-            info.rtc ? 'description connected' : 'description disconnected'
-        );
-        
-        // Module LCD
-        listDiv.innerHTML += createItem(
-            lcdIcon, 
-            'Màn hình LCD', 
-            info.lcd ? 'Đã kết nối' : 'Không tìm thấy', 
-            info.lcd ? 'description connected' : 'description disconnected'
-        );
-        
-        // Module MP3
-        listDiv.innerHTML += createItem(
-            mp3Icon, 
-            'Module MP3', 
-            info.mp3 ? 'Đã kết nối' : 'Không tìm thấy', 
-            info.mp3 ? 'description connected' : 'description disconnected'
-        );
-
-        // Flash & RAM
+        listDiv.innerHTML += createItem(rtcIcon, 'Module RTC', info.rtc ? 'Đã kết nối' : 'Không tìm thấy', info.rtc ? 'description connected' : 'description disconnected');
+        listDiv.innerHTML += createItem(lcdIcon, 'Màn hình LCD', info.lcd ? 'Đã kết nối' : 'Không tìm thấy', info.lcd ? 'description connected' : 'description disconnected');
+        listDiv.innerHTML += createItem(mp3Icon, 'Module MP3', info.mp3 ? 'Đã kết nối' : 'Không tìm thấy', info.mp3 ? 'description connected' : 'description disconnected');
         listDiv.innerHTML += createItem(flashIcon, 'Bộ nhớ Flash', `${info.flash_usage || 'N/A'} % (${info.running_partition || ''})`);
         listDiv.innerHTML += createItem(ramIcon, 'RAM trong (SRAM)', `${info.sram_usage_percent || 'N/A'} % (Còn trống ${info.sram_free_kb || 'N/A'} KB)`);
         listDiv.innerHTML += createItem(ramIcon, 'RAM ngoài (PSRAM)', `${info.psram_usage_percent || 'N/A'} % (Còn trống ${info.psram_free_mb || 'N/A'} MB)`);
@@ -3326,10 +3668,12 @@
 
         if (targetAction === 'wifi') {
             payload.command = "RESET_WIFI";
-            notificationText = `Đã gửi lệnh Reset WiFi đến ${targetDevice}...`;
+            // SỬA ĐỔI: Đổi câu thông báo cho hợp lý
+            notificationText = `Đang gửi lệnh Reset WiFi đến ${targetDevice}...`; 
         } else if (targetAction === 'restart') {
             payload.command = "RESTART_ESP";
-            notificationText = `Đã gửi lệnh khởi động lại đến ${targetDevice}...`;
+            // SỬA ĐỔI: Đổi câu thông báo cho hợp lý
+            notificationText = `Đang gửi lệnh khởi động lại đến ${targetDevice}...`;
         } else {
             console.error("Hành động không xác định:", targetAction);
             closePasswordModal();
@@ -3338,7 +3682,8 @@
 
         if (client && client.connected) {
             client.publish(CONTROL_TOPIC, JSON.stringify(payload), { qos: 1 });
-            showNotification(notificationText);
+            // SỬA ĐỔI: Đổi sang hiển thị dạng 'info' (màu xanh dương) để báo đang chờ
+            showNotification(notificationText, 'info'); 
         } else {
             showNotification("Chưa kết nối đến máy chủ!", 'error');
         }
@@ -3408,6 +3753,20 @@
         resetWifiListDiv.innerHTML = '';
         resetEspListDiv.innerHTML = '';
         otaDeviceListDiv.innerHTML = '';
+
+        // --- [PHẦN MỚI] CẬP NHẬT Ô CHỌN AUTO RESTART ---
+        const restartSelect = document.getElementById('auto-restart-target-select');
+        if (restartSelect) {
+            // Giữ lại option đầu tiên (Master) và xóa các option cũ
+            restartSelect.innerHTML = '<option value="MASTER">Máy chủ (Master)</option>';
+            managed.forEach(dev => {
+                const option = document.createElement('option');
+                option.value = dev.name;
+                option.textContent = dev.name + " (Vệ tinh)";
+                restartSelect.appendChild(option);
+            });
+        }
+        // -----------------------------------------------
 
         if (managed.length === 0) {
             managedListDiv.innerHTML = '<p class="list-placeholder">Chưa có thiết bị nào được quản lý.</p>';
@@ -3503,20 +3862,6 @@
         } else {
             otaDeviceListDiv.innerHTML = '<p class="list-placeholder">Không có thiết bị nào.</p>';
         }
-    // --- [THÊM ĐOẠN NÀY ĐỂ CẬP NHẬT LIST CHỌN RESTART] ---
-    const restartSelect = document.getElementById('auto-restart-target-select');
-    if (restartSelect) {
-        // Giữ lại option đầu tiên (Master)
-        restartSelect.innerHTML = '<option value="MASTER">Máy chủ (Master)</option>';
-        // Thêm các vệ tinh vào
-        managed.forEach(dev => {
-            const option = document.createElement('option');
-            option.value = dev.name;
-            option.textContent = dev.name + " (Vệ tinh)";
-            restartSelect.appendChild(option);
-        });
-    }
-    // -----------------------------------------------------
     }
 
 function _load(e) {
@@ -3572,6 +3917,7 @@ function loadHolidayData(holidays) {
     }
 }
     function publishUpdate() {
+    startSyncTracking(); // <--- THÊM DÒNG NÀY
     if (!client || !client.connected) return showNotification("Chưa kết nối máy chủ!", 'error');
     try {
         const scheduleData = gatherDataFromForm();
@@ -3668,7 +4014,6 @@ function loadHolidayData(holidays) {
     const createDayContent = (e, t, o) => {
         const isMondayMorning = (e === 't2_sang');
         
-        // Icons
         const d = `<div class="setting-item-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.486 2 2 6.486 2 12s4.486 10 10 10 10-4.486 10-10S17.514 2 12 2zm0 18c-4.411 0-8-3.589-8-8s3.589-8 8-8 8 3.589 8 8-3.589 8-8 8z"></path><path d="M13 7h-2v5.414l3.293 3.293 1.414-1.414L13 11.586z"></path></svg></div>`;
         const r = `<div class="setting-item-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M19 4h-2V2h-2v2H9V2H7v2H5c-1.103 0-2 .897-2 2v14c0 1.103.897 2 2 2h14c1.103 0 2-.897 2-2V6c0-1.103-.897-2-2-2zm-1 15H6V7h12v12z"></path></svg></div>`;
         const l = `<div class="setting-item-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M19 2H6c-1.206 0-3 .799-3 3v14c0 2.201 1.794 3 3 3h15v-2H6.012C5.55 19.988 5 19.806 5 19s.55-.988 1.012-1H21V4c0-1.103-.897-2-2-2zm0 13H6V5h13v10z"></path></svg></div>`;
@@ -3676,18 +4021,17 @@ function loadHolidayData(holidays) {
         const m = `<div class="setting-item-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.486 2 2 6.486 2 12s4.486 10 10 10 10-4.486 10-10S17.514 2 12 2zm0 18c-4.411 0-8-3.589-8-8s3.589-8 8-8 8 3.589 8 8-3.589 8-8 8z"></path><path d="M14 12V8h-4v4H8l4 4 4-4h-2z"></path></svg></div>`;
         const p = `<div class="setting-item-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M4 6h2v2H4zm0 5h2v2H4zm0 5h2v2H4zm16-8V6H8v2h12zm0 5H8v2h12zm0 5H8v2h12z"></path></svg></div>`;
         
-        // [NÂNG CẤP] Tạo HTML cho khu vực sự kiện đặc biệt, bao gồm cả ô nhập thời gian chuẩn bị
         const specialEventInput = isMondayMorning 
             ? `<div class="setting-item full-width">${r}<div class="input-wrapper"><label for="chaoco_${e}">TG Chào cờ</label><div class="unit-input"><input id="chaoco_${e}" type="number" value="40"><span>phút</span></div></div></div>`
             : `<div class="setting-item full-width">${r}<div class="input-wrapper"><label for="chunhiem_${e}">TG Sinh hoạt</label><div class="unit-input"><input id="chunhiem_${e}" type="number" value="15"><span>phút</span></div></div></div>`;
         const prepareAfterSpecialInput = `<div class="setting-item full-width">${m}<div class="input-wrapper"><label for="prepare_after_special_${e}">TG chuẩn bị sau SH/CC</label><div class="unit-input"><input id="prepare_after_special_${e}" type="number" value="2"><span>phút</span></div></div></div>`;
         const u = specialEventInput + prepareAfterSpecialInput;
 
-        let g = ""; // Copy button HTML
+        let g = ""; 
         if (!isMondayMorning) {
             if (o === 'sang') {
                 g = `<div class="copy-button-container"><button class="copy-button sang" onclick="copyMorningSchedule('${e}')">Sao chép đến T3-CN (Sáng)</button></div>`;
-            } else { // 'chieu'
+            } else { 
                 g = `<div class="copy-button-container"><button class="copy-button chieu" onclick="copyAfternoonSchedule('${e}')">Sao chép đến các ngày Chiều</button></div>`;
             }
         }
@@ -3784,6 +4128,10 @@ function loadHolidayData(holidays) {
                 const o=document.getElementById(`sohoi_${e}`);
                 o&&(o.value=t.sohoi[e]||"")
             });
+            // Đồng bộ lại giao diện từ ESP32 lên Trình duyệt
+            if (t.interface) {
+                applyInterfaceSettingsFromESP32(t.interface);
+            }
             
             days.forEach(day => {
                 contentWrapper.innerHTML += createDayContent(`${day.id}_sang`, day.name, "sang");
@@ -3861,7 +4209,7 @@ function loadHolidayData(holidays) {
                 n.enabled=document.getElementById(`enable_${dayId}`).checked;
                 n.gio=document.getElementById(`gio_${dayId}`).value;
                 n.tiethoc=document.getElementById(`tiethoc_${dayId}`).value || "45";
-                n.rachoi=document.getElementById(`rachoi_${dayId}`).value || "5"; // [NÂNG CẤP]
+                n.rachoi=document.getElementById(`rachoi_${dayId}`).value || "5"; 
                 n.duvaotiet=parseInt(document.getElementById(`duvaotiet_${dayId}`).value)||0;
                 n.sotiet=parseInt(document.getElementById(`sotiet_${dayId}`).value)||0;
                 
@@ -3871,7 +4219,6 @@ function loadHolidayData(holidays) {
                 const chunhiemInput = document.getElementById(`chunhiem_${dayId}`);
                 if(chunhiemInput) n.chunhiem=parseInt(chunhiemInput.value)||0;
                 
-                // [NÂNG CẤP & SỬA LỖI] Thu thập dữ liệu từ trường mới và xử lý đúng giá trị 0
                 const prepareSpecialInput = document.getElementById(`prepare_after_special_${dayId}`);
                 if(prepareSpecialInput) {
                     const val = parseInt(prepareSpecialInput.value);
@@ -3885,6 +4232,15 @@ function loadHolidayData(holidays) {
                 if (hasDuVaoCheckbox) n.has_duvao_bell = hasDuVaoCheckbox.checked;
             })
         });
+
+        // [ĐÃ SỬA] Đảm bảo cập nhật API Key mới nhất từ ô nhập trước khi lưu tổng
+        const zaloKeyEl = document.getElementById('tts-api-key');
+        if (zaloKeyEl) globalInterfaceSettings['zalo_api_key'] = zaloKeyEl.value.trim();
+        
+        const geminiKeyEl = document.getElementById('gemini-api-key');
+        if (geminiKeyEl) globalInterfaceSettings['gemini_api_key'] = geminiKeyEl.value.trim();
+
+        e.interface = globalInterfaceSettings;
         return e;
     }
 
@@ -4141,7 +4497,7 @@ function loadHolidayData(holidays) {
         reader.onload = function(e) {
             const fileData = e.target.result;
             const fileSize = fileData.byteLength;
-            const CHUNK_SIZE = 256;
+            const CHUNK_SIZE = 1024;
             let offset = 0;
             
             showNotification(`Bắt đầu OTA cho ${selectedDevices.length} thiết bị...`, 'info');
@@ -4181,7 +4537,7 @@ function loadHolidayData(holidays) {
                 progressBar.textContent = `${progress}%`;
                 statusText.textContent = `Đang gửi... ${Math.round(offset/1024)}/${Math.round(fileSize/1024)} KB`;
                 
-                setTimeout(sendChunk, 5);
+                setTimeout(sendChunk, 40);
             }
             
             setTimeout(sendChunk, 1000);
@@ -4257,6 +4613,8 @@ function loadHolidayData(holidays) {
         { id: 'summary-music-schedule', defaultText: 'HẸN GIỜ PHÁT NHẠC', description: 'Phát nhạc: Tiêu đề Hẹn giờ nhạc' },
         { id: 'label-music-repeat-days', defaultText: 'Lặp lại vào các ngày', description: 'Phát nhạc: Label Lặp lại ngày' },
     ];
+    // BIẾN TOÀN CỤC CHỨA DỮ LIỆU GIAO DIỆN ĐỂ GỬI XUỐNG ESP32
+    let globalInterfaceSettings = {};
     let selectedElementId = null;
 
     function openInterfaceSettingsModal() {
@@ -4272,11 +4630,10 @@ function loadHolidayData(holidays) {
     function populateInterfaceTable() {
         const tableBody = document.getElementById('text-elements-table-body');
         tableBody.innerHTML = '';
-        const savedSettings = localStorage.getItem('interfaceSettings');
-        const settings = savedSettings ? JSON.parse(savedSettings) : {};
         customizableTexts.forEach(item => {
             const element = document.getElementById(item.id);
-            const currentText = settings[item.id]?.text || (element ? element.innerText : item.defaultText);
+            // Lấy dữ liệu từ biến toàn cục thay vì localStorage
+            const currentText = globalInterfaceSettings[item.id]?.text || (element ? element.innerText : item.defaultText);
             const row = document.createElement('tr');
             row.setAttribute('data-element-id', item.id);
             row.onclick = () => selectTextElement(row, item.id);
@@ -4290,24 +4647,22 @@ function loadHolidayData(holidays) {
         document.querySelectorAll('#text-elements-table-body tr').forEach(r => r.classList.remove('selected-row'));
         row.classList.add('selected-row');
 
-        const savedSettings = localStorage.getItem('interfaceSettings');
-        const settings = savedSettings ? JSON.parse(savedSettings) : {};
-        const specificSettings = settings[elementId];
+        const specificSettings = globalInterfaceSettings[elementId] || {};
         const defaultConfig = customizableTexts.find(item => item.id === elementId);
 
-        const textValue = specificSettings?.text ?? defaultConfig?.defaultText ?? '';
+        const textValue = specificSettings.text ?? defaultConfig?.defaultText ?? '';
         document.getElementById('text-editor-input').value = textValue;
         
         const element = document.getElementById(elementId);
         const computedStyle = element ? window.getComputedStyle(element) : {};
 
-        const colorValue = specificSettings?.color || computedStyle.color || '#f5f6fa';
+        const colorValue = specificSettings.color || computedStyle.color || '#f5f6fa';
         document.getElementById('color-picker-input').value = rgbToHex(colorValue);
 
-        const fontSizeValue = specificSettings?.fontSize ? parseFloat(specificSettings.fontSize) : (computedStyle.fontSize ? parseFloat(computedStyle.fontSize) : 15);
+        const fontSizeValue = specificSettings.fontSize ? parseFloat(specificSettings.fontSize) : (computedStyle.fontSize ? parseFloat(computedStyle.fontSize) : 15);
         document.getElementById('font-size-input').value = fontSizeValue;
 
-        const fontFamilyValue = specificSettings?.fontFamily || computedStyle.fontFamily || "'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif";
+        const fontFamilyValue = specificSettings.fontFamily || computedStyle.fontFamily || "'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif";
         document.getElementById('font-family-select').value = fontFamilyValue;
     }
 
@@ -4317,27 +4672,24 @@ function loadHolidayData(holidays) {
             return;
         }
 
-        const savedSettings = localStorage.getItem('interfaceSettings');
-        let settings = savedSettings ? JSON.parse(savedSettings) : {};
-
-        if (!settings[selectedElementId]) {
-            settings[selectedElementId] = {};
+        if (!globalInterfaceSettings[selectedElementId]) {
+            globalInterfaceSettings[selectedElementId] = {};
         }
 
+        // Cập nhật biến toàn cục
         switch (property) {
-            case 'text': settings[selectedElementId].text = value; break;
-            case 'color': settings[selectedElementId].color = value; break;
-            case 'fontSize': settings[selectedElementId].fontSize = value ? value + 'px' : ''; break;
-            case 'fontFamily': settings[selectedElementId].fontFamily = value; break;
+            case 'text': globalInterfaceSettings[selectedElementId].text = value; break;
+            case 'color': globalInterfaceSettings[selectedElementId].color = value; break;
+            case 'fontSize': globalInterfaceSettings[selectedElementId].fontSize = value ? value + 'px' : ''; break;
+            case 'fontFamily': globalInterfaceSettings[selectedElementId].fontFamily = value; break;
         }
 
-        localStorage.setItem('interfaceSettings', JSON.stringify(settings));
-
+        // Cập nhật màn hình ngay lập tức
         const element = document.getElementById(selectedElementId);
         if (element) {
             if (property === 'text') element.innerText = value;
             if (property === 'color') element.style.color = value;
-            if (property === 'fontSize') element.style.fontSize = settings[selectedElementId].fontSize;
+            if (property === 'fontSize') element.style.fontSize = globalInterfaceSettings[selectedElementId].fontSize;
             if (property === 'fontFamily') element.style.fontFamily = value;
         }
         
@@ -4347,30 +4699,70 @@ function loadHolidayData(holidays) {
         }
     }
 
-    function loadInterfaceSettings() {
-        const savedSettings = localStorage.getItem('interfaceSettings');
-        if (savedSettings) {
-            const settings = JSON.parse(savedSettings);
-            for (const id in settings) {
-                const element = document.getElementById(id);
-                const itemSettings = settings[id];
-                if (element && itemSettings) {
-                    if (itemSettings.text) element.innerText = itemSettings.text;
-                    if (itemSettings.color) element.style.color = itemSettings.color;
-                    if (itemSettings.fontSize) element.style.fontSize = itemSettings.fontSize;
-                    if (itemSettings.fontFamily) element.style.fontFamily = itemSettings.fontFamily;
-                }
-            }
+    // Hàm này áp dụng giao diện khi ESP32 gửi dữ liệu lên Web
+    function applyInterfaceSettingsFromESP32(settingsObj) {
+    if (!settingsObj || Object.keys(settingsObj).length === 0) return;
+    globalInterfaceSettings = settingsObj; 
+    
+    for (const id in globalInterfaceSettings) {
+        const element = document.getElementById(id);
+        const itemSettings = globalInterfaceSettings[id];
+        if (element && itemSettings) {
+            if (itemSettings.text) element.innerText = itemSettings.text;
+            if (itemSettings.color) element.style.color = itemSettings.color;
+            if (itemSettings.fontSize) element.style.fontSize = itemSettings.fontSize;
+            if (itemSettings.fontFamily) element.style.fontFamily = itemSettings.fontFamily;
         }
     }
 
+    // --- [MỚI THÊM] PHỤC HỒI ZALO API KEY TỪ ESP32 KHI TẢI TRANG ---
+    if (globalInterfaceSettings['zalo_api_key']) {
+        const keyInput = document.getElementById('tts-api-key');
+        if (keyInput) keyInput.value = globalInterfaceSettings['zalo_api_key'];
+    }
+    if (globalInterfaceSettings['gemini_api_key']) {
+        const gemKeyInput = document.getElementById('gemini-api-key');
+        if (gemKeyInput) gemKeyInput.value = globalInterfaceSettings['gemini_api_key'];
+    }
+}
+
+// --- [MỚI THÊM] HÀM LƯU API KEY XUỐNG ESP32 ---
+function saveApiKeyToESP() {
+    const apiKey = document.getElementById('tts-api-key').value.trim();
+    if (!apiKey) return showNotification("Vui lòng dán API Key trước khi lưu!", "error");
+    
+    // Gắn Key vào biến cài đặt toàn cục
+    globalInterfaceSettings['zalo_api_key'] = apiKey;
+    
+    // Gọi hàm publishUpdate() để đẩy toàn bộ cài đặt xuống ESP32 lưu vĩnh viễn
+    publishUpdate(); 
+    showNotification("Đã lưu API Key vĩnh viễn vào bộ nhớ Máy chủ!", "success");
+}
+function saveGeminiKeyToESP() {
+    const apiKey = document.getElementById('gemini-api-key').value.trim();
+    if (!apiKey) return showNotification("Vui lòng dán API Key Gemini trước khi lưu!", "error");
+    globalInterfaceSettings['gemini_api_key'] = apiKey;
+    publishUpdate(); 
+    showNotification("Đã lưu Gemini Key vĩnh viễn vào bộ nhớ Máy chủ!", "success");
+}
+
+    // Hàm mới: Xử lý nút Lưu ngay trong bảng Giao diện
+    function saveInterfaceSettingsModal() {
+        closeInterfaceSettingsModal(); // Đóng bảng
+        publishUpdate(); // Lệnh này tự động gom toàn bộ cài đặt và đẩy thẳng xuống ESP32
+    }
+
+    // Cập nhật hàm Reset: Khôi phục mặc định và tự động đẩy xuống ESP32 luôn
     function resetInterfaceSettings() {
-        if (confirm("Bạn có chắc muốn reset tất cả cài đặt giao diện về mặc định không?")) {
-            localStorage.removeItem('interfaceSettings');
-            window.location.reload();
+        if (confirm("Bạn có chắc muốn reset tất cả cài đặt giao diện về mặc định?")) {
+            globalInterfaceSettings = {}; // Xóa sạch dữ liệu giao diện
+            publishUpdate(); // Gửi cấu hình trống xuống ESP32 để nó xóa file cũ
+            showNotification("Đang khôi phục mặc định...", "info");
+            
+            // Đợi 1.5 giây cho ESP32 lưu xong rồi mới tải lại trang web (F5)
+            setTimeout(() => { window.location.reload(); }, 1500); 
         }
     }
-
     function rgbToHex(rgb) {
       if (!rgb || typeof rgb !== 'string') return '#ffffff';
       if (rgb.startsWith('#')) return rgb;
@@ -4440,20 +4832,21 @@ function loadHolidayData(holidays) {
 
     // File: index full.html
 
+// === [ĐOẠN CODE ĐÃ SỬA LẠI CHO ĐÚNG] ===
+
+
+
+// Hàm xử lý khi bấm vào một ngày trên lịch
 function toggleHoliday(dateString) {
-    function loadHolidayData(data) {
-    if (data) {
-        holidayData = data; // Cập nhật biến toàn cục với dữ liệu từ thiết bị
-        // Vẽ lại giao diện lịch với dữ liệu mới
-        generateCalendar(currentDisplayDate.getFullYear(), currentDisplayDate.getMonth());
-    }
-}
     const cell = document.querySelector(`.calendar-day[data-date="${dateString}"]`);
+    
     if (holidayData[dateString]) {
+        // Nếu đã là ngày nghỉ -> Xóa
         delete holidayData[dateString];
         if(cell) cell.classList.remove('holiday');
     } else {
-        holidayData[dateString] = true; // Giá trị có thể là true hoặc một object rỗng
+        // Nếu chưa là ngày nghỉ -> Thêm vào
+        holidayData[dateString] = true; 
         if(cell) cell.classList.add('holiday');
     }
 
@@ -4474,202 +4867,890 @@ function toggleHoliday(dateString) {
     // =======================================================
 
     window.onload = function() { 
-    // 1. Load cài đặt giao diện cũ
-    loadInterfaceSettings();
+        connectToMqtt();
+        setInterval(updateClockAndCountdown, 1000);
 
-    // 2. [MỚI] Load cài đặt Auto Restart từ LocalStorage lên giao diện ngay lập tức
-    const savedRestart = localStorage.getItem("autoRestartConfig");
-    if (savedRestart) {
-       try {
-           const cfg = JSON.parse(savedRestart);
-           const dayInput = document.getElementById('auto-restart-days-input');
-           const timeInput = document.getElementById('auto-restart-time-input');
-           
-           if(dayInput) dayInput.value = cfg.days;
-           if(timeInput) {
-                // Định dạng lại giờ phút thành HH:MM để input type="time" hiểu
-                const h = String(cfg.hour).padStart(2, '0');
-                const m = String(cfg.minute).padStart(2, '0');
-                timeInput.value = `${h}:${m}`;
-           }
-       } catch(e) { console.error("Lỗi đọc LocalStorage AutoRestart", e); }
-    }
-
-    // 3. Kết nối MQTT (Sau khi kết nối sẽ tự gọi requestSystemInfo để lấy dữ liệu gốc)
-    connectToMqtt();
-    
-    // 4. Các tác vụ khác
-    setInterval(updateClockAndCountdown, 1000);
-
-    // Load kịch bản đã lưu
-    try {
-        const lastScenario = localStorage.getItem('savedScenario');
-        if (lastScenario) {
-            renderSavedScenario(JSON.parse(lastScenario));
+        // [SỬA LỖI] Tải kịch bản đã lưu từ bộ nhớ trình duyệt ngay khi vào trang
+        try {
+            const lastScenario = localStorage.getItem('savedScenario');
+            if (lastScenario) {
+                renderSavedScenario(JSON.parse(lastScenario));
+            }
+        } catch (e) {
+            console.error("Không thể tải kịch bản từ localStorage:", e);
         }
-    } catch (e) {
-        console.error("Không thể tải kịch bản từ localStorage:", e);
-    }
-    
-    // Gán sự kiện enter cho mật khẩu
-    document.getElementById('admin-password-input').addEventListener('keyup', function(event) {
-        if (event.key === "Enter") {
-            event.preventDefault();
-            document.querySelector('#password-modal-overlay .modal-confirm-btn').click();
-        }
-    });
-
-    // Gán sự kiện chọn file OTA
-    document.getElementById('ota-file-input').addEventListener('change', function(event) {
-        const file = event.target.files[0];
-        const uploadBtn = document.getElementById('ota-upload-btn');
-        const fileNameDiv = document.getElementById('ota-file-name');
-        if (file) {
-            fileNameDiv.textContent = file.name;
-            uploadBtn.style.display = 'block';
-        } else {
-            fileNameDiv.textContent = 'Chưa chọn tệp nào';
-            uploadBtn.style.display = 'none';
-        }
-    });
-    
-    // Gán các sự kiện giao diện
-    document.getElementById('text-editor-input').addEventListener('input', (e) => applyInterfaceChanges('text', e.target.value));
-    document.getElementById('color-picker-input').addEventListener('input', (e) => applyInterfaceChanges('color', e.target.value));
-    document.getElementById('font-size-input').addEventListener('input', (e) => applyInterfaceChanges('fontSize', e.target.value));
-    document.getElementById('font-family-select').addEventListener('change', (e) => applyInterfaceChanges('fontFamily', e.target.value));
-
-    document.getElementById('volume-slider').addEventListener('change', (e) => handleMusicControl('set_volume', e.target.value));
-    document.getElementById('music-progress-bar').addEventListener('change', (e) => handleMusicControl('seek', e.target.value));
-
-    initializeTabs();
-    generateCalendar(currentDisplayDate.getFullYear(), currentDisplayDate.getMonth());
-    document.querySelector('.sticky-action-bar').style.display = 'flex';
-};
-
-function renderSavedScenario(savedData) {
-    const wrapper = document.getElementById('saved-scenario-table-wrapper');
-    const priorityDiv = document.getElementById('saved-scenario-priority');
-    const placeholder = document.getElementById('saved-scenario-placeholder');
-    const daysDisplayContainer = document.getElementById('saved-scenario-days-display');
-
-    // Xóa nội dung cũ
-    wrapper.innerHTML = '';
-    priorityDiv.innerHTML = '';
-    daysDisplayContainer.innerHTML = '';
-
-    // 1. Kiểm tra xem dữ liệu có phải là một mảng HỢP LỆ không
-    if (!savedData || !Array.isArray(savedData)) {
-        wrapper.style.display = 'none';
-        placeholder.style.display = 'block';
-        return; 
-    }
-    
-    // 2. Nếu là mảng HỢP LỆ (kể cả rỗng), ẩn placeholder
-    wrapper.style.display = 'block';
-    placeholder.style.display = 'none';
-
-    // 3. Bây giờ mới kiểm tra xem mảng có rỗng không
-    if (savedData.length === 0) {
-        wrapper.innerHTML = '<p class="list-placeholder" style="display: block; padding: 10px;">Không có kịch bản nào được lưu.</p>';
-        return;
-    }
-    
-    // 4. Nếu mảng không rỗng, lặp và hiển thị
-    let listHTML = '';
-    const dayNameMap = {t2: 'T2', t3: 'T3', t4: 'T4', t5: 'T5', t6: 'T6', t7: 'T7', cn: 'CN'};
-
-    savedData.forEach((scenarioDoc, index) => {
-        const events = scenarioDoc.scenario || [];
-        const days = scenarioDoc.days || [];
-        const priority = scenarioDoc.priority || 'none';
         
-        // [SỬA ĐỔI 1] Lấy danh sách giờ hẹn
-        const eventTimes = events.map(e => e.time).join(', ');
-        
-        let priorityText = 'Không ưu tiên';
-        if (priority === 'scenario') priorityText = '<span style="color: #2ecc71;">Ưu tiên Kịch Bản</span>';
-        if (priority === 'schedule') priorityText = '<span style="color: #3498db;">Ưu tiên Lịch Học</span>';
+        document.getElementById('admin-password-input').addEventListener('keyup', function(event) {
+            if (event.key === "Enter") {
+                event.preventDefault();
+                document.querySelector('#password-modal-overlay .modal-confirm-btn').click();
+            }
+        });
 
-        listHTML += `
-            <div class="scenario-item" style="border: 1px solid #414345; border-radius: 8px; margin-bottom: 10px; background: #232526;">
-                <div class="scenario-item-header" style="background: #34495e; padding: 8px 12px; border-radius: 8px 8px 0 0; font-weight: bold; color: #f1c40f;">
-                    KỊCH BẢN #${index + 1} (${events.length} sự kiện)
+        document.getElementById('ota-file-input').addEventListener('change', function(event) {
+            const file = event.target.files[0];
+            const uploadBtn = document.getElementById('ota-upload-btn');
+            const fileNameDiv = document.getElementById('ota-file-name');
+            if (file) {
+                fileNameDiv.textContent = file.name;
+                uploadBtn.style.display = 'block';
+            } else {
+                fileNameDiv.textContent = 'Chưa chọn tệp nào';
+                uploadBtn.style.display = 'none';
+            }
+        });
+        
+        document.getElementById('text-editor-input').addEventListener('input', (e) => applyInterfaceChanges('text', e.target.value));
+        document.getElementById('color-picker-input').addEventListener('input', (e) => applyInterfaceChanges('color', e.target.value));
+        document.getElementById('font-size-input').addEventListener('input', (e) => applyInterfaceChanges('fontSize', e.target.value));
+        document.getElementById('font-family-select').addEventListener('change', (e) => applyInterfaceChanges('fontFamily', e.target.value));
+
+        document.getElementById('volume-slider').addEventListener('change', (e) => handleMusicControl('set_volume', e.target.value));
+        document.getElementById('music-progress-bar').addEventListener('change', (e) => handleMusicControl('seek', e.target.value));
+
+        initializeTabs();
+        generateCalendar(currentDisplayDate.getFullYear(), currentDisplayDate.getMonth());
+        document.querySelector('.sticky-action-bar').style.display = 'flex';
+    };
+
+// [CẬP NHẬT] Hàm hiển thị kịch bản (Đã thêm hiển thị thiết bị áp dụng)
+    function renderSavedScenario(savedData) {
+        const wrapper = document.getElementById('saved-scenario-table-wrapper');
+        const placeholder = document.getElementById('saved-scenario-placeholder');
+
+        wrapper.innerHTML = '';
+
+        if (!savedData || !Array.isArray(savedData)) {
+            wrapper.style.display = 'none';
+            placeholder.style.display = 'block';
+            return; 
+        }
+        
+        wrapper.style.display = 'block';
+        placeholder.style.display = 'none';
+
+        if (savedData.length === 0) {
+            wrapper.innerHTML = '<p class="list-placeholder" style="display: block; padding: 10px;">Không có kịch bản nào được lưu.</p>';
+            return;
+        }
+        
+        let listHTML = '';
+        const dayNameMap = {t2: 'T2', t3: 'T3', t4: 'T4', t5: 'T5', t6: 'T6', t7: 'T7', cn: 'CN'};
+
+        savedData.forEach((scenarioDoc, index) => {
+            const events = scenarioDoc.scenario || [];
+            const days = scenarioDoc.days || [];
+            const priority = scenarioDoc.priority || 'none';
+            
+            // Xử lý hiển thị targets (MỚI)
+            let targets = scenarioDoc.targets || ['ALL'];
+            let targetDisplay = '';
+            if (targets.includes('ALL')) {
+                targetDisplay = '<span style="color: #e67e22; font-weight: bold;">Toàn hệ thống</span>';
+            } else {
+                targetDisplay = `<span style="color: #3498db; font-weight: bold;">${targets.join(', ')}</span>`;
+            }
+            
+            const eventTimes = events.map(e => e.time).join(', ');
+            
+            let priorityText = 'Không ưu tiên';
+            if (priority === 'scenario') priorityText = '<span style="color: #2ecc71;">Ưu tiên Kịch Bản</span>';
+            if (priority === 'schedule') priorityText = '<span style="color: #3498db;">Ưu tiên Lịch Học</span>';
+
+            listHTML += `
+                <div class="scenario-item" style="border: 1px solid #414345; border-radius: 8px; margin-bottom: 10px; background: #232526;">
+                    <div class="scenario-item-header" style="background: #34495e; padding: 8px 12px; border-radius: 8px 8px 0 0; display: flex; justify-content: space-between; align-items: center;">
+                        <span style="font-weight: bold; color: #f1c40f;">KỊCH BẢN #${index + 1}</span>
+                        <span style="font-size: 0.8em; color: #bdc3c7;">(${events.length} mốc)</span>
+                    </div>
+                    <div class="scenario-item-body" style="padding: 12px; font-size: 0.9em; line-height: 1.6;">
+                        <div style="margin-bottom: 5px; border-bottom: 1px solid #444; padding-bottom: 5px;">
+                            <strong>Áp dụng cho:</strong> ${targetDisplay}
+                        </div>
+                        <div style="margin-bottom: 5px;"><strong>Ngày:</strong> ${days.map(d => dayNameMap[d] || d).join(', ') || 'Chưa chọn'}</div>
+                        <div style="margin-bottom: 5px; color: #f1c40f;"><strong>Giờ hẹn:</strong> ${eventTimes}</div>
+                        <div style="margin-bottom: 10px;"><strong>Ưu tiên:</strong> ${priorityText}</div>
+                        
+                        <button class="device-action-btn remove-btn" style="width: 100%; font-size: 0.8em;" onclick="deleteSingleScenario(${index})">
+                            Xóa Kịch bản này
+                        </button>
+                    </div>
                 </div>
-                <div class="scenario-item-body" style="padding: 12px; font-size: 0.9em; line-height: 1.6;">
-                    <div style="margin-bottom: 5px;"><strong>Áp dụng:</strong> ${days.map(d => dayNameMap[d] || d).join(', ') || 'Không có'}</div>
-                    
-                    <div style="margin-bottom: 5px; color: #f1c40f;"><strong>Giờ hẹn:</strong> ${eventTimes}</div>
-                    
-                    <div style="margin-bottom: 10px;"><strong>Ưu tiên:</strong> ${priorityText}</div>
-                    
-                    <button class="device-action-btn remove-btn" style="width: 100%; font-size: 0.8em;" onclick="deleteSingleScenario(${index})">
-                        Xóa Kịch bản này
-                    </button>
-                </div>
-            </div>
-        `;
-    });
-    
-    wrapper.innerHTML = listHTML;
-}
+            `;
+        });
+        
+        wrapper.innerHTML = listHTML;
+    }
 
   </script>
   
 <script>
-// This is a remnant script block from the original file. It is being kept for 100% file integrity,
-// but the main logic is handled by the larger script block above. The functions here are overridden.
-function addScenario() {
-  const startTime = document.getElementById("scenario-start-time").value;
-  const intervals = document.getElementById("scenario-intervals").value;
-  const bells = document.getElementById("scenario-bells").value;
 
-  if (!startTime || !bells) {
-    showNotification("Vui lòng nhập đủ thông tin!", "error");
-    return;
-  }
 
-  const scenario = { startTime, intervals, bells };
+    // 3. Hàm cập nhật danh sách Vệ tinh (Đã nâng cấp để cập nhật cả Tab Nhạc)
+    function updateZoneLists(managedDevices) {
+    // Hàm hỗ trợ vẽ HTML checkbox
+    const renderCheckboxList = (containerId, checkboxClass) => {
+        const listDiv = document.getElementById(containerId);
+        
+        if (!listDiv) return;
 
-  if (typeof client !== 'undefined' && client && client.connected) {
-    client.publish("device/command/saveScenario", JSON.stringify(scenario));
-    showNotification("Đã gửi kịch bản lên thiết bị", "success");
-  } else {
-    showNotification("Mất kết nối MQTT", "error");
-  }
+        // Lưu trạng thái checkbox đang chọn
+        const currentChecked = Array.from(document.querySelectorAll(`#${containerId} .zone-checkbox:checked`)).map(cb => cb.value);
+        
+        let html = '';
+        
+        // 1. Luôn thêm Master (Máy chủ)
+        const masterChecked = currentChecked.includes('MASTER') ? 'checked' : '';
+        // Lưu ý: Tôi đã bỏ các thẻ div thừa, chỉ giữ cấu trúc đơn giản để CSS dễ căn chỉnh
+        html += `
+            <label class="zone-item">
+                <input type="checkbox" class="zone-checkbox ${checkboxClass}" value="MASTER" ${masterChecked}>
+                <div style="color: #f1c40f; font-weight: bold; font-size: 0.95em;">Máy chủ (Master)</div>
+            </label>`;
 
-  const tableHtml = `
-    <table class="scenario-table">
-      <thead>
-        <tr><th>STT</th><th>Thời gian</th><th>Số hồi</th></tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>1</td>
-          <td>${startTime}${intervals ? " +" + intervals : ""}</td>
-          <td>${bells} hồi</td>
-        </tr>
-      </tbody>
-    </table>
-  `;
-  document.getElementById("saved-scenario-table-wrapper").innerHTML = tableHtml;
+        // 2. Thêm các vệ tinh
+        if (managedDevices && managedDevices.length > 0) {
+            managedDevices.forEach(dev => {
+                const isChecked = currentChecked.includes(dev.name) ? 'checked' : '';
+                const statusColor = dev.online ? '#2ecc71' : '#e74c3c'; 
+                const statusText = dev.online ? 'Online' : 'Offline';
+                
+                html += `
+                    <label class="zone-item">
+                        <input type="checkbox" class="zone-checkbox ${checkboxClass}" value="${dev.name}" ${isChecked}>
+                        <div style="flex-grow: 1;">
+                            <div style="color: #ecf0f1; font-weight: 500;">${dev.name}</div>
+                            <div style="font-size: 0.8em; color: ${statusColor}; margin-top: 2px;">
+                                ● ${statusText} (IP: ${dev.ip || 'N/A'})
+                            </div>
+                        </div>
+                    </label>`;
+            });
+        } else {
+            html += '<div style="text-align: center; color: #777; padding: 15px; font-size: 0.9em;">Chưa có vệ tinh kết nối.</div>';
+        }
+        listDiv.innerHTML = html;
+    };
+
+    // Cập nhật cho cả 3 Tab: Phát thanh, Nhạc, Hẹn Giờ
+    renderCheckboxList("tts-zone-list", "tts-cb"); 
+    renderCheckboxList("music-target-list", "music-cb");
+    renderCheckboxList("scenario-target-list", "scenario-cb");
+
+    const musicChecked = document.querySelectorAll('.music-cb:checked');
+    if (musicChecked.length === 0) {
+        toggleAllMusicTargets(); 
+    }
+    if (!hasInitialPlaylistLoaded) {
+        hasInitialPlaylistLoaded = true; // Đánh dấu đã chạy
+        
+        // Đợi 1.5 giây cho mọi thứ ổn định rồi mới gửi lệnh
+        setTimeout(() => {
+            console.log(">>> Auto-loading playlist...");
+            handleMusicControl('refresh_playlist');
+        }, 1500);
+    }
+}
+// [MỚI] Hàm chọn tất cả/bỏ chọn cho Tab Hẹn Giờ
+    function toggleAllScenarioTargets() {
+        const checkboxes = document.querySelectorAll('.scenario-cb');
+        // Kiểm tra xem có phải tất cả đang được chọn không
+        const allChecked = Array.from(checkboxes).every(cb => cb.checked);
+        // Đảo ngược trạng thái
+        checkboxes.forEach(cb => cb.checked = !allChecked);
+    }
+
+    // [CẬP NHẬT] Hàm gửi kịch bản (Lấy dữ liệu từ danh sách Checkbox)
+    async function sendScenario() {
+        if (!client || !client.connected) {
+            return showNotification("Chưa kết nối máy chủ!", 'error');
+        }
+
+        if (!previewedScenarioData) {
+            showNotification("Vui lòng nhấn 'Xem Trước Kịch Bản' trước khi gửi lệnh.", "error");
+            return;
+        }
+
+        // --- THAY ĐỔI: Lấy danh sách từ Checkbox thay vì Select ---
+        const checkboxes = document.querySelectorAll('.scenario-cb:checked');
+        const targetList = Array.from(checkboxes).map(cb => cb.value);
+
+        // Nếu không chọn ai -> Báo lỗi
+        if (targetList.length === 0) {
+            return showNotification("Vui lòng chọn ít nhất một thiết bị!", "error");
+        }
+        
+        // Kiểm tra xem có chọn HẾT không -> Nếu hết thì gán là ALL để tiết kiệm, hoặc gửi cả list cũng được
+        // Ở đây ta gửi cả list cho chính xác
+        // ----------------------------------------------------------
+
+        const { scenario, days } = previewedScenarioData;
+
+        if (days.length === 0) {
+            return showNotification("Vui lòng chọn ngày áp dụng!", "error");
+        }
+
+        let userPriority = 'none'; 
+        const conflict = await checkForConflicts(scenario, days);
+
+        if (conflict.conflicting) {
+            const userChoice = await openConflictModal(conflict.message);
+            if (userChoice === 'cancel') {
+                showNotification("Đã hủy gửi lệnh.", "info");
+                return;
+            }
+            userPriority = userChoice;
+        }
+
+        const payload = {
+            scenario: scenario,
+            priority: userPriority,
+            days: days,
+            targets: targetList // Gửi mảng danh sách tên thiết bị: ["MASTER", "VeTinh-1", ...]
+        };
+
+       
+        client.publish(SCENARIO_ADD_TOPIC, JSON.stringify(payload), { qos: 1 });
+
+        showNotification(`Đã gửi kịch bản cho ${targetList.length} thiết bị!`, "success");
+        
+        document.getElementById('scenario-preview-table-container').innerHTML = '';
+        previewedScenarioData = null;
+        
+        // Reset checkbox sau khi gửi nếu muốn (tùy chọn)
+        // toggleAllScenarioTargets(); 
+    }
+// [MỚI] Hàm chọn tất cả cho Tab Nhạc
+    function toggleAllMusicTargets() {
+        const checkboxes = document.querySelectorAll('.music-cb');
+        const allChecked = Array.from(checkboxes).every(cb => cb.checked);
+        checkboxes.forEach(cb => cb.checked = !allChecked);
+    }
+
+// [CẬP NHẬT TỪ BẢN LAN] Xử lý logic gửi lệnh Nhạc (Chuyển thành MQTT)
+    function handleMusicControl(command, value = null, url = null, newName = null) {
+        if (!client || !client.connected) return showNotification("❌ Chưa kết nối máy chủ!", 'error');
+
+        const checkboxes = document.querySelectorAll('.music-cb:checked');
+        const targetList = Array.from(checkboxes).map(cb => cb.value);
+
+        if (command !== 'refresh_playlist' && targetList.length === 0) {
+            const zoneBox = document.querySelector('#tab-phat-nhac .sohoi-container > div');
+            if(zoneBox) {
+                zoneBox.style.boxShadow = "0 0 10px #e74c3c";
+                setTimeout(() => zoneBox.style.boxShadow = "none", 1000);
+            }
+            return showNotification("⚠️ Vui lòng chọn Loa cần điều khiển ở danh sách trên!", "error");
+        }
+
+        if (command === 'play_pause') {
+            if (selectedTrackToPlay !== "" && selectedTrackToPlay !== currentPlayingTrack) {
+                command = 'play_track';
+                value = selectedTrackToPlay;
+                currentPlayingTrack = selectedTrackToPlay;
+                audioCurrentTime = 0;
+                isMusicPlaying = true;
+                startMusicTimer();
+                document.getElementById('play-icon').style.display = 'none';
+                document.getElementById('pause-icon').style.display = 'block';
+                document.getElementById('now-playing-title').style.color = "#f1c40f";
+                selectedTrackToPlay = ""; 
+            } else {
+                const playIcon = document.getElementById('play-icon');
+                const pauseIcon = document.getElementById('pause-icon');
+                if (playIcon.style.display !== 'none') { 
+                    playIcon.style.display = 'none';
+                    pauseIcon.style.display = 'block';
+                    isMusicPlaying = true;
+                    startMusicTimer();
+                } else { 
+                    playIcon.style.display = 'block';
+                    pauseIcon.style.display = 'none';
+                    isMusicPlaying = false;
+                    stopMusicTimer();
+                }
+            }
+        }
+
+        const payload = { 
+            command: command,
+            targets: targetList
+        };
+        
+        if (value !== null) {
+             if (command === 'set_volume') {
+                payload.value = Math.round(parseInt(value) / 100 * 30);
+            } else {
+                payload.value = value;
+            }
+        }
+        if (url !== null) {
+            payload.url = url;
+        }
+        if (newName !== null) {
+            payload.new_name = newName;
+        }
+        
+        // Dùng MQTT client.publish thay cho webSocket
+        client.publish(MUSIC_CONTROL_TOPIC, JSON.stringify(payload), { qos: 1 });
+        
+        if(command === 'refresh_playlist') {
+             showNotification(`🔄 Đang tải danh sách bài hát...`, "info");
+        }
+    }
+    
+
+    // Hàm bật/tắt hiển thị mật khẩu chung cho toàn bộ hệ thống
+function togglePass(checkboxId, inputId) {
+    var x = document.getElementById(inputId);
+    var cb = document.getElementById(checkboxId);
+    if (x && cb) {
+        x.type = cb.checked ? "text" : "password";
+    }
+}
+// --- BIẾN QUẢN LÝ ĐỒNG BỘ THÔNG MINH ---
+// --- BIẾN QUẢN LÝ ĐỒNG BỘ (ĐÃ NÂNG CẤP LỌC DẤU CÁCH) ---
+let targetDevicesSet = new Set(); // Danh sách cần đợi
+let repliedDevicesSet = new Set(); // Danh sách đã trả lời
+let syncTimer = null;
+
+function startSyncTracking() {
+    targetDevicesSet.clear();
+    repliedDevicesSet.clear();
+    
+    // Lấy danh sách tên từ giao diện
+    const deviceElements = document.querySelectorAll('#managed-devices-list .device-item .device-name');
+    
+    deviceElements.forEach(el => {
+        // [QUAN TRỌNG] .trim() để cắt bỏ dấu cách thừa đầu đuôi
+        const cleanName = el.textContent.trim();
+        if(cleanName) {
+            targetDevicesSet.add(cleanName);
+            console.log("Them vao danh sach doi:", cleanName); // Debug
+        }
+    });
+
+    const total = targetDevicesSet.size;
+    if (total === 0) return; 
+
+    // Hiện thanh tiến độ
+    const container = document.getElementById('sync-progress-bar-container');
+    const text = document.getElementById('sync-count-text');
+    const fill = document.getElementById('sync-progress-fill');
+    
+    container.style.display = 'block';
+    
+    const waitingFor = Array.from(targetDevicesSet).join(', ');
+    text.innerHTML = `Đang gửi lệnh... <br><span style="font-size:0.8em; color:#bbb">Đợi: ${waitingFor}</span>`;
+    
+    fill.style.width = '5%';
+    fill.style.background = 'linear-gradient(90deg, #f1c40f, #e67e22)';
+
+    if (syncTimer) clearTimeout(syncTimer);
+    syncTimer = setTimeout(() => { finishSync(false); }, 15000);
 }
 
-function showNotification(msg, type="info") {
-  const area = document.getElementById("notification-area");
-  if (!area) return;
-  const div = document.createElement("div");
-  div.className = `notification ${type}`;
-  div.textContent = msg;
-  area.appendChild(div);
-  setTimeout(() => div.classList.add("show"), 50);
-  setTimeout(() => {
-    div.classList.remove("show");
-    if (div.parentNode) div.parentNode.removeChild(div);
-  }, 3000);
+function handleAckEvent(deviceName) {
+    const container = document.getElementById('sync-progress-bar-container');
+    if (container.style.display === 'none') return;
+
+    // [QUAN TRỌNG] Cũng phải trim tên nhận được từ vệ tinh
+    const cleanAckName = deviceName ? deviceName.trim() : "";
+    
+    console.log("Nhan ACK tu:", cleanAckName); // Debug xem nó nhận được gì
+
+    // Đánh dấu đã trả lời
+    repliedDevicesSet.add(cleanAckName);
+    
+    // Tính toán
+    const total = targetDevicesSet.size;
+    
+    // Đếm số lượng trùng khớp thực sự
+    let matchCount = 0;
+    targetDevicesSet.forEach(target => {
+        if (repliedDevicesSet.has(target)) matchCount++;
+    });
+
+    let percent = (matchCount / total) * 100;
+    if (percent > 100) percent = 100;
+
+    const text = document.getElementById('sync-count-text');
+    const fill = document.getElementById('sync-progress-fill');
+
+    // Tìm những con chưa trả lời
+    let remaining = [];
+    targetDevicesSet.forEach(dev => {
+        if (!repliedDevicesSet.has(dev)) remaining.push(dev);
+    });
+
+    if (remaining.length > 0) {
+        text.innerHTML = `Đã nhận: ${matchCount}/${total} <br><span style="font-size:0.8em; color:#f1c40f">Đang đợi: ${remaining.join(', ')}</span>`;
+    } else {
+        text.innerHTML = `Đã nhận đủ ${matchCount}/${total}`;
+    }
+    
+    fill.style.width = `${percent}%`;
+
+    if (matchCount >= total) {
+        finishSync(true);
+    }
 }
 
+function finishSync(isSuccess) {
+    const text = document.getElementById('sync-count-text');
+    const fill = document.getElementById('sync-progress-fill');
+    
+    if (isSuccess) {
+        text.innerHTML = `✅ HOÀN TẤT! Tất cả thiết bị đã cập nhật.`;
+        fill.style.background = '#2ecc71';
+    } else {
+        // Tìm lại lần cuối
+        let remaining = [];
+        targetDevicesSet.forEach(dev => {
+            if (!repliedDevicesSet.has(dev)) remaining.push(dev);
+        });
+        
+        if (remaining.length === 0) {
+             text.innerHTML = `✅ HOÀN TẤT! (Đã khớp)`;
+             fill.style.background = '#2ecc71';
+        } else {
+             text.innerHTML = `⚠️ KẾT THÚC. Chưa thấy: ${remaining.join(', ')}`;
+             fill.style.background = '#e74c3c';
+        }
+    }
+
+    if (syncTimer) clearTimeout(syncTimer);
+    setTimeout(() => {
+        document.getElementById('sync-progress-bar-container').style.display = 'none';
+    }, 5000);
+}
+// [MỚI] Hàm hiển thị mật khẩu cho tab Đổi Mật Khẩu (Hiện cả 3 ô cùng lúc)
+function toggleChangePassVisibility() {
+    const ids = ['old-admin-password', 'new-admin-password', 'confirm-admin-password'];
+    ids.forEach(id => {
+        const x = document.getElementById(id);
+        if (x.type === "password") {
+            x.type = "text";
+        } else {
+            x.type = "password";
+        }
+    });
+}
+
+// [MỚI] Hàm hiển thị mật khẩu cho Modal Xác Thực Reset/Restart
+function toggleAdminPassVisibility() {
+    const x = document.getElementById("admin-password-input");
+    if (x.type === "password") {
+        x.type = "text";
+    } else {
+        x.type = "password";
+    }
+}
+// --- [BƯỚC 4] HÀM VẼ BẢNG LỊCH PHÁT NHẠC (MỚI HOÀN TOÀN) ---
+function renderMusicScheduleTable() {
+    // 1. Tìm cái khung (tbody) của bảng để vẽ vào
+    const scheduleTableBody = document.querySelector('#music-schedule-table tbody');
+    
+    // Nếu không tìm thấy bảng thì thoát luôn (tránh lỗi)
+    if (!scheduleTableBody) return;
+    
+    // 2. Xóa sạch nội dung cũ trước khi vẽ mới
+    scheduleTableBody.innerHTML = ""; 
+
+    // 3. Nếu danh sách trống thì hiện thông báo
+    if (!sharedMusicSchedules || sharedMusicSchedules.length === 0) {
+        scheduleTableBody.innerHTML = '<tr><td colspan="4" style="color:#777; text-align:center; padding: 10px;">Chưa có lịch phát nhạc chung.</td></tr>';
+        return; 
+    }
+
+    // 4. Sắp xếp danh sách theo giờ tăng dần (07:00 -> 08:00...) cho dễ nhìn
+    sharedMusicSchedules.sort((a, b) => a.time.localeCompare(b.time));
+
+    // 5. Chuẩn bị bộ từ điển để đổi tên ngày (t2 -> T2)
+    const dayMap = {t2:"T2", t3:"T3", t4:"T4", t5:"T5", t6:"T6", t7:"T7", cn:"CN"};
+
+    // 6. Chạy vòng lặp qua từng lịch để vẽ từng dòng
+    sharedMusicSchedules.forEach((sch, index) => {
+        const row = scheduleTableBody.insertRow(); // Tạo dòng mới <tr>
+
+        // Xử lý hiển thị ngày cho đẹp
+        let niceDays = "";
+        if (Array.isArray(sch.days)) {
+            niceDays = sch.days.map(d => dayMap[d] || d).join(', ');
+        } else {
+            niceDays = sch.days; // Dự phòng nếu dữ liệu cũ không phải mảng
+        }
+
+        // Điền nội dung HTML vào dòng (Cột Giờ - Tên Bài - Ngày - Nút Xóa)
+        row.innerHTML = `
+            <td style="font-weight:bold; color:#f1c40f;">${sch.time}</td>
+            <td style="max-width: 120px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;" title="${sch.track_name}">${sch.track_name}</td>
+            <td style="font-size:0.85em; color:#bdc3c7;">${niceDays}</td>
+            <td>
+                <button class="delete-schedule-btn" onclick="deleteMusicSchedule(${index})" style="background: #c0392b; color: #fff; border: none; cursor: pointer; padding: 5px 8px; border-radius: 4px;">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                </button>
+            </td>
+        `;
+    });
+}
+    // Hàm lưu cấu hình WiFi Dự phòng
+    function saveBackupWifi() {
+        if (!client || !client.connected) return showNotification("Chưa kết nối máy chủ!", "error");
+        const payload = { 
+            command: "SAVE_BACKUP_WIFI", 
+            ssid0: document.getElementById('backup-ssid-0').value, 
+            pass0: document.getElementById('backup-pass-0').value, 
+            ssid1: document.getElementById('backup-ssid-1').value, 
+            pass1: document.getElementById('backup-pass-1').value, 
+            ssid2: document.getElementById('backup-ssid-2').value, 
+            pass2: document.getElementById('backup-pass-2').value 
+        };
+        client.publish(CONTROL_TOPIC, JSON.stringify(payload), { qos: 1 });
+        showNotification("Đang gửi lệnh lưu WiFi dự phòng...", "info");
+    }
+   // ==========================================
+    // === CODE XỬ LÝ TEXT-TO-SPEECH (GOOGLE) ===
+    // ==========================================
+    
+    function toggleAllTtsTargets() {
+        const checkboxes = document.querySelectorAll('.tts-cb');
+        const allChecked = Array.from(checkboxes).every(cb => cb.checked);
+        checkboxes.forEach(cb => cb.checked = !allChecked);
+    }
+
+    // [CẬP NHẬT TỪ BẢN LAN] Thuật toán cắt câu thông minh: Ưu tiên cắt ở dấu câu 
+    function splitTextForTts(text, maxLength) {
+        let chunks = [];
+        let parts = text.match(/[^.,!?]+[.,!?]+/g);
+        
+        if (!parts) parts = [text]; 
+
+        let current = '';
+        parts.forEach(part => {
+            let p = part.trim();
+            if ((current + ' ' + p).length <= maxLength) {
+                current += (current ? ' ' : '') + p;
+            } else {
+                if (current) chunks.push(current);
+                if (p.length > maxLength) {
+                    let words = p.split(' ');
+                    let temp = '';
+                    words.forEach(w => {
+                        if ((temp + ' ' + w).length <= maxLength) {
+                            temp += (temp ? ' ' : '') + w;
+                        } else { 
+                            chunks.push(temp); 
+                            temp = w; 
+                        }
+                    });
+                    current = temp;
+                } else {
+                    current = p; 
+                }
+            }
+        });
+        if (current) chunks.push(current);
+        return chunks;
+    }
+
+    // [CẬP NHẬT TỪ BẢN LAN] Gửi đa lệnh MQTT (Đã test chuẩn)
+    // Hàm cập nhật giao diện khi chọn Nhà cung cấp AI
+// Hàm cập nhật giao diện khi chọn Nhà cung cấp AI
+function updateVoiceOptions() {
+    const provider = document.getElementById('tts-provider').value;
+    const voiceSelect = document.getElementById('tts-voice');
+    const apiKeyContainer = document.getElementById('api-key-container');
+    
+    voiceSelect.innerHTML = '';
+    
+    if (provider === 'google') {
+        apiKeyContainer.style.display = 'none';
+        voiceSelect.innerHTML = '<option value="vi">Mặc định (Chị Google)</option>';
+    } else if (provider === 'zalo') {
+        apiKeyContainer.style.display = 'block';
+        voiceSelect.innerHTML = `
+            <option value="1">Nữ miền Nam (Tự nhiên nhất)</option>
+            <option value="2">Nữ miền Bắc</option>
+            <option value="3">Nam miền Nam</option>
+            <option value="4">Nam miền Bắc</option>
+        `;
+        // [ĐÃ SỬA] Ưu tiên điền lại API Key đã lưu từ ESP32
+        const savedKey = globalInterfaceSettings['zalo_api_key'] || localStorage.getItem('zalo_api_key');
+        if (savedKey) document.getElementById('tts-api-key').value = savedKey;
+    }
+}
+
+setTimeout(updateVoiceOptions, 500);
+
+// Hàm xử lý gửi yêu cầu TTS
+async function sendTtsRequest() {
+    let textInput = document.getElementById('tts-text-input').value.trim();
+    textInput = textInput.replace(/\n/g, ' ').replace(/\s+/g, ' ').trim();
+
+    const repeatCount = parseInt(document.getElementById('tts-repeat-select').value) || 1;
+    const volSlider = document.getElementById('tts-volume-slider');
+    const ttsVolume = volSlider ? (parseInt(volSlider.value) || 80) : 80; 
+    const selectedZones = Array.from(document.querySelectorAll('.tts-cb:checked')).map(cb => cb.value);
+
+    const provider = document.getElementById('tts-provider').value;
+    const voice = document.getElementById('tts-voice').value;
+
+    if (!textInput) return showNotification("Vui lòng nhập nội dung cần thông báo!", "error");
+    if (selectedZones.length === 0) return showNotification("Vui lòng chọn ít nhất 1 loa vệ tinh!", "error");
+
+    const btn = document.getElementById('btn-send-tts');
+    btn.disabled = true;
+    btn.innerHTML = 'Đang xử lý AI... Xin chờ...';
+
+    try {
+        let urlList = [];
+
+        if (provider === 'google') {
+            const chunks = splitTextForTts(textInput, 200);
+            chunks.forEach((chunk) => {
+                let textToPlay = chunk.trim();
+                if (!textToPlay.endsWith('.') && !textToPlay.endsWith(',') && !textToPlay.endsWith('!') && !textToPlay.endsWith('?')) {
+                    textToPlay += ".";
+                }
+                urlList.push("https://translate.google.com/translate_tts?ie=UTF-8&tl=vi&client=tw-ob&q=" + encodeURIComponent(textToPlay));
+            });
+        } 
+        else if (provider === 'zalo') {
+                    const apiKey = document.getElementById('tts-api-key').value.trim();
+                    if (!apiKey) throw new Error("Vui lòng nhập API Key Zalo AI!");
+                    
+                    localStorage.setItem('zalo_api_key', apiKey);
+
+                    try {
+                        // Gọi thẳng vào máy chủ Zalo AI bằng mạng Việt Nam của thầy
+                        const response = await fetch('https://api.zalo.ai/v1/tts/synthesize', {
+                            method: 'POST',
+                            headers: {
+                                'apikey': apiKey,
+                                'Content-Type': 'application/x-www-form-urlencoded'
+                            },
+                            body: new URLSearchParams({
+                                'input': textInput,
+                                'speaker_id': voice,
+                                'speed': 0.8,
+                                'encode_type': 1 // Ép Zalo trả về file MP3 cho ESP32
+                            })
+                        });
+
+                        const result = await response.json();
+                        if (result.error_code === 0) {
+                            urlList.push(result.data.url);
+                        } else {
+                            throw new Error(result.error_message || result.message || "Mã lỗi: " + result.error_code);
+                        }
+                    } catch (err) {
+                        console.error(err);
+                        throw new Error("Trình duyệt chặn kết nối Zalo. Hãy bật tiện ích Allow CORS lên nhé!");
+                    }
+                }
+
+        const volPayload = { command: "set_volume", targets: selectedZones, value: Math.round(ttsVolume / 100 * 30) };
+        const playPayload = { command: "play_tts_list", targets: selectedZones, urls: urlList, repeat: repeatCount };
+
+        if (typeof client !== 'undefined' && client && client.connected) {
+            client.publish(MUSIC_CONTROL_TOPIC, JSON.stringify(volPayload), { qos: 1 });
+            await new Promise(resolve => setTimeout(resolve, 200));
+            client.publish(MUSIC_CONTROL_TOPIC, JSON.stringify(playPayload), { qos: 1 });
+            showNotification("Đã gửi lệnh phát thanh thành công!", "success");
+        } else if (typeof webSocket !== 'undefined' && webSocket && webSocket.readyState === 1) {
+            volPayload.type = "MUSIC_CONTROL";
+            webSocket.send(JSON.stringify(volPayload));
+            await new Promise(resolve => setTimeout(resolve, 200));
+            playPayload.type = "MUSIC_CONTROL";
+            webSocket.send(JSON.stringify(playPayload));
+            showNotification("Đã gửi lệnh phát thanh thành công!", "success");
+        } else {
+            throw new Error("Mất kết nối với Máy chủ!");
+        }
+
+    } catch (error) {
+        console.error("TTS Error:", error);
+        showNotification(error.message || "Lỗi tạo lệnh TTS!", "error");
+    } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" style="margin-right: 8px;"><path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3z"/><path d="M17 11c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-3.08c3.39-.49 6-3.39 6-6.92h-2z"/></svg> Phát Thông Báo Ngay';
+    }
+}
+// ==========================================
+// TÍCH HỢP NHẬN DIỆN GIỌNG NÓI & GEMINI AI
+// ==========================================
+let speechRecognition;
+let isRecordingText = false;
+
+function toggleMicInput() {
+    // Kiểm tra xem trình duyệt có hỗ trợ Voice-to-Text không
+    if (!('webkitSpeechRecognition' in window) && !('SpeechRecognition' in window)) {
+        showNotification("Trình duyệt không hỗ trợ. Thầy hãy mở bằng Google Chrome hoặc Safari.", "error");
+        return;
+    }
+    
+    if (isRecordingText) {
+        if (speechRecognition) speechRecognition.stop();
+        return;
+    }
+
+    const SpeechRecognitionAPI = window.SpeechRecognition || window.webkitSpeechRecognition;
+    speechRecognition = new SpeechRecognitionAPI();
+    speechRecognition.lang = 'vi-VN'; // Ép nhận diện tiếng Việt
+    speechRecognition.interimResults = true; // Hiển thị chữ ngay khi đang nói
+    speechRecognition.continuous = false;
+
+    const micBtn = document.getElementById('btn-mic');
+    const statusText = document.getElementById('mic-status');
+    const textArea = document.getElementById('tts-text-input');
+    
+    let originalText = textArea.value.trim();
+
+    speechRecognition.onstart = function() {
+        isRecordingText = true;
+        micBtn.style.background = '#e74c3c';
+        micBtn.innerHTML = '⏹ Dừng Ghi';
+        statusText.style.display = 'block';
+    };
+
+    speechRecognition.onresult = function(event) {
+        let interimTranscript = '';
+        let finalTranscript = '';
+
+        for (let i = event.resultIndex; i < event.results.length; ++i) {
+            if (event.results[i].isFinal) {
+                finalTranscript += event.results[i][0].transcript;
+            } else {
+                interimTranscript += event.results[i][0].transcript;
+            }
+        }
+        // Nối chữ vào văn bản cũ
+        textArea.value = (originalText ? originalText + " " : "") + finalTranscript + interimTranscript;
+    };
+
+    speechRecognition.onerror = function(event) {
+        showNotification("Lỗi Micro: " + event.error, "error");
+    };
+
+    speechRecognition.onend = function() {
+        isRecordingText = false;
+        micBtn.style.background = '#e67e22';
+        micBtn.innerHTML = '🎤 Đọc bằng Miệng';
+        statusText.style.display = 'none';
+    };
+
+    speechRecognition.start();
+}
+
+// Gọi API Gemini 1.5 Flash cực nhanh để tối ưu câu chữ
+// Gọi API Gemini 1.5 Flash cực nhanh để tối ưu câu chữ
+async function optimizeTextWithGemini() {
+    const textArea = document.getElementById('tts-text-input');
+    const originalText = textArea.value.trim();
+    const apiKey = document.getElementById('gemini-api-key').value.trim();
+
+    if (!originalText) return showNotification("Thầy cần nhập nội dung hoặc đọc vào Micro trước!", "error");
+    if (!apiKey) return showNotification("Vui lòng nhập API Key Gemini!", "error");
+
+    const btn = document.getElementById('btn-gemini');
+    btn.disabled = true;
+    btn.innerHTML = '⏳ AI đang nghĩ...';
+
+    try {
+        const prompt = `Bạn là Trợ lý phát thanh của Trường THPT Yên Khánh A. Hãy sửa lỗi chính tả và viết lại đoạn văn bản lủng củng sau đây thành một thông báo học đường ngắn gọn, chuẩn mực sư phạm, tự nhiên và dễ nghe trên loa phóng thanh. Các nội dung Chỉ in ra kết quả, không giải thích. Văn bản gốc: "${originalText}"`;
+        const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                contents: [{ parts: [{ text: prompt }] }],
+                generationConfig: { temperature: 0.7, maxOutputTokens: 512 }
+            })
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(result.error?.message || "Google từ chối kết nối.");
+        }
+        
+        if (result.candidates && result.candidates.length > 0) {
+            const optimizedText = result.candidates[0].content.parts[0].text.trim();
+            textArea.value = optimizedText;
+            showNotification("Đã tối ưu văn bản thành công!", "success");
+        } else {
+            throw new Error("Không nhận được câu trả lời từ AI.");
+        }
+    } catch (error) {
+        showNotification("Lỗi Gemini: " + error.message, "error");
+        console.error("Gemini Error Details:", error);
+    } finally {
+        btn.disabled = false;
+        btn.innerHTML = '✨ Nhờ AI viết lại';
+    }
+}
+function requestSystemLog() {
+        if (client && client.connected) {
+            document.getElementById('log-content-area').value = "Đang tải dữ liệu từ Máy chủ...";
+            document.getElementById('log-modal-overlay').classList.add('visible');
+            const payload = { command: "GET_LOG" };
+            client.publish(CONTROL_TOPIC, JSON.stringify(payload), { qos: 1 });
+        } else {
+            showNotification("Chưa kết nối máy chủ!", 'error');
+        }
+    }
+    function closeLogModal() {
+        document.getElementById('log-modal-overlay').classList.remove('visible');
+    }
+    function clearSystemLog() {
+        if (confirm("Ông có chắc chắn muốn xóa toàn bộ nhật ký lỗi không?")) {
+            if (client && client.connected) {
+                const payload = { command: "CLEAR_LOG" };
+                client.publish(CONTROL_TOPIC, JSON.stringify(payload), { qos: 1 });
+                document.getElementById('log-content-area').value = "Đã xóa log. Đang chờ log mới...";
+            }
+        }
+    }
+    // HÀM XÓA NHẠC
+    function deleteMusicTrack(trackName) {
+        if(!confirm(`Thầy có chắc chắn muốn xóa bài hát: ${trackName}?`)) return;
+        handleMusicControl('delete_track', trackName);
+        showNotification("Đã gửi lệnh xóa nhạc...", "info");
+    }
+
+    // HÀM GỬI LINK TẢI NHẠC
+    function downloadMusicFromUrl() {
+        const url = document.getElementById('music-url-input').value.trim();
+        let filename = document.getElementById('music-filename-input').value.trim();
+
+        if (!url) return showNotification("Vui lòng dán link file .mp3!", "error");
+        if (!filename) return showNotification("Vui lòng đặt tên cho bài hát!", "error");
+
+        // Gửi qua MQTT (kèm danh sách vệ tinh đã tích chọn)
+        handleMusicControl('download_track', filename, url);
+        
+        showNotification("Đã gửi link cho các Vệ tinh được chọn tải về!", "success");
+
+        // Xóa trắng ô nhập
+        document.getElementById('music-url-input').value = '';
+        document.getElementById('music-filename-input').value = '';
+    }
+    // HÀM ĐỔI TÊN NHẠC
+    function renameMusicTrack(oldName) {
+        // Hiện bảng nhập tên mới (gợi ý sẵn tên cũ bỏ đuôi .mp3)
+        let newName = prompt(`Nhập tên mới cho bài hát: ${oldName}\n(Lưu ý: Không dùng tiếng Việt có dấu, không dấu cách)`, oldName.replace(".mp3", ""));
+        
+        // Nếu ấn Hủy hoặc để trống thì bỏ qua
+        if (newName === null || newName.trim() === "") return;
+        
+        // Chuẩn hóa tên: xóa khoảng trắng thừa
+        newName = newName.trim();
+        
+        // Gửi lệnh qua MQTT (command, value, url, newName)
+        handleMusicControl('rename_track', oldName, null, newName);
+        showNotification("Đã gửi lệnh đổi tên nhạc...", "info");
+    }
 </script>
-
 </body>
 </html>
